@@ -1,7 +1,7 @@
 extends CharacterBody3D
 class_name Player
 @onready var camera = get_node("PlayerCamera")
-const SPEED = 5.0
+const SPEED = 2.0
 var ongoingActions: Array[Node] = []
 
 func _physics_process(delta: float) -> void:
@@ -26,30 +26,35 @@ func cancelAction(action):
 		"WalkBack":
 			velocity = Vector3.ZERO
 
-func _on_look_left_pressed() -> void:
-	rotation.y += deg_to_rad(30)
+func isLeftClick(event: InputEvent) -> bool:
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			return true
+	return false
+func _on_look_left_gui_input(event: InputEvent) -> void:
+	if isLeftClick(event):
+		rotation.y += deg_to_rad(30)
 
-func _on_look_right_pressed() -> void:
-	rotation.y -= deg_to_rad(30)
+func _on_look_right_gui_input(event: InputEvent) -> void:
+	if isLeftClick(event):
+		rotation.y -= deg_to_rad(30)
 
 func _on_step_ahead_gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
-		match event.button_index:
-			MOUSE_BUTTON_LEFT:
-				velocity = -global_transform.basis.z * SPEED
-				ongoingActions.append($UI/Legs/StepAhead)
+	if isLeftClick(event):
+		velocity = -global_transform.basis.z * SPEED
+		ongoingActions.append($UI/Legs/StepAhead)
 
 func _on_step_back_gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
-		match event.button_index:
-			MOUSE_BUTTON_LEFT:
-				velocity = -global_transform.basis.z * -SPEED
-				ongoingActions.append($UI/Legs/StepBack)
+	if isLeftClick(event):
+		velocity = -global_transform.basis.z * -SPEED
+		ongoingActions.append($UI/Legs/StepBack)
 
-func _on_walk_ahead_pressed() -> void:
-	velocity = -global_transform.basis.z * SPEED
-	ongoingActions.append($UI/Legs/WalkAhead)
+func _on_walk_ahead_gui_input(event: InputEvent) -> void:
+	if isLeftClick(event):
+		velocity = -global_transform.basis.z * SPEED
+		ongoingActions.append($UI/Legs/WalkAhead)
 
-func _on_walk_back_pressed() -> void:
-	velocity = -global_transform.basis.z * -SPEED
-	ongoingActions.append($UI/Legs/WalkBack)
+func _on_walk_back_gui_input(event: InputEvent) -> void:
+	if isLeftClick(event):
+		velocity = -global_transform.basis.z * -SPEED
+		ongoingActions.append($UI/Legs/WalkBack)
