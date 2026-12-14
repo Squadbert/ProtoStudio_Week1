@@ -33,6 +33,12 @@ func isLeftClick(event: InputEvent) -> bool:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			return true
 	return false
+
+func convertActionsToString():
+	var actionsString:Array[String] = []
+	for action in ongoingActions:
+		actionsString.append(action.name)
+	return actionsString
 #--------------------------------------------------
 #--------------------------------------------------
 #--------------------------------------------------
