@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://cq8kshlijspdh"]
+
+[ext_resource type="Script" uid="uid://b6gktxs41ajp6" path="res://Scripts/player.gd" id="1_rpqav"]
+[ext_resource type="PackedScene" uid="uid://bg78vfavq2rok" path="res://Scenes/Button.tscn" id="2_kyqiw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rpqav"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kyqiw"]
+bg_color = Color(0.8560673, 0.8560673, 0.856067, 1)
+
+[node name="Player" type="CharacterBody3D" unique_id=132857172]
+script = ExtResource("1_rpqav")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1034432112]
+shape = SubResource("BoxShape3D_rpqav")
+
+[node name="PlayerCamera" type="Camera3D" parent="." unique_id=337888405]
+current = true
+
+[node name="UI" type="Node" parent="." unique_id=1270121437]
+
+[node name="Background" type="Node" parent="UI" unique_id=253175204]
+
+[node name="Panel" type="Panel" parent="UI/Background" unique_id=1891025640]
+offset_left = 800.0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kyqiw")
+
+[node name="Head" type="Node" parent="UI" unique_id=143560466]
+
+[node name="Smile" parent="UI/Head" unique_id=303927249 instance=ExtResource("2_kyqiw")]
+offset_left = 891.88
+offset_top = 31.848
+offset_right = 892.12
+offset_bottom = 32.152
+text = "SMILE
+"
+
+[node name="Frown" parent="UI/Head" unique_id=1534691277 instance=ExtResource("2_kyqiw")]
+offset_left = 1059.88
+offset_top = 31.848
+offset_right = 1060.12
+offset_bottom = 32.152
+text = "FROWN
+"
+
+[node name="Scowl" parent="UI/Head" unique_id=2036705984 instance=ExtResource("2_kyqiw")]
+offset_left = 891.88
+offset_top = 86.848
+offset_right = 892.12
+offset_bottom = 87.15201
+text = "SCOWL"
+
+[node name="Temp" parent="UI/Head" unique_id=556919786 instance=ExtResource("2_kyqiw")]
+offset_left = 1059.88
+offset_top = 86.848
+offset_right = 1060.12
+offset_bottom = 87.152
+text = "temp
+"
+
+[node name="Arms" type="Node" parent="UI" unique_id=632109153]
+
+[node name="Legs" type="Node" parent="UI" unique_id=2061720366]
+
+[node name="Body" type="Node" parent="UI" unique_id=1178748622]
+
+[node name="LookLeft" parent="UI/Body" unique_id=2107744122 instance=ExtResource("2_kyqiw")]
+offset_left = 251.0
+offset_top = 387.0
+offset_right = 251.23999
+offset_bottom = 387.30402
+text = "Look Left"
+
+[node name="LookRight" parent="UI/Body" unique_id=1892958522 instance=ExtResource("2_kyqiw")]
+offset_left = 451.0
+offset_top = 389.0
+offset_right = 451.24
+offset_bottom = 389.30402
+text = "Look Right
+"

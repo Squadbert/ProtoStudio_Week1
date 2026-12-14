@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bg78vfavq2rok"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_20rfi"]
+bg_color = Color(0.6830772, 0.6830774, 0.6830771, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p3102"]
+bg_color = Color(0.3328808, 0.33288068, 0.33288068, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kyqiw"]
+bg_color = Color(0.4083297, 0.40832937, 0.40832946, 1)
+
+[node name="Button" type="Button" unique_id=303927249]
+anchors_preset = -1
+anchor_left = -0.065000005
+anchor_top = -0.026
+anchor_right = 0.065000005
+anchor_bottom = 0.026
+offset_left = -0.11999512
+offset_top = -0.15200043
+offset_right = 0.11999512
+offset_bottom = 0.15200043
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_20rfi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_p3102")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kyqiw")
+text = "TEST"
