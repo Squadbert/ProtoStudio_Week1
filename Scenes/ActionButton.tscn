@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://coadmpgtca5ii" path="res://Scripts/actionButton.gd" id="1_puxnu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_20rfi"]
-bg_color = Color(0.6830772, 0.6830774, 0.6830771, 1)
+bg_color = Color(0.68235296, 0.68235296, 0.68235296, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p3102"]
-bg_color = Color(0.3328808, 0.33288068, 0.33288068, 1)
+bg_color = Color(0.5931333, 0.59313375, 0.5931334, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kyqiw"]
-bg_color = Color(0.4083297, 0.40832937, 0.40832946, 1)
+bg_color = Color(0.6378432, 0.6378432, 0.6378431, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gbcpq"]
 bg_color = Color(0.6064914, 0.1740767, 0.26871225, 1)
@@ -35,6 +35,7 @@ theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_20rfi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_p3102")
 theme_override_styles/hover = SubResource("StyleBoxFlat_kyqiw")
+button_mask = 3
 text = "TEST"
 script = ExtResource("1_puxnu")
 
@@ -50,4 +51,4 @@ max_value = 10.0
 value = 10.0
 show_percentage = false
 
-[connection signal="pressed" from="." to="." method="_on_pressed"]
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
