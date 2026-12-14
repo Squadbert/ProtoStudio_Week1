@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cq8kshlijspdh"]
 
 [ext_resource type="Script" uid="uid://b6gktxs41ajp6" path="res://Scripts/player.gd" id="1_rpqav"]
-[ext_resource type="PackedScene" uid="uid://bg78vfavq2rok" path="res://Scenes/Button.tscn" id="2_kyqiw"]
+[ext_resource type="PackedScene" uid="uid://bg78vfavq2rok" path="res://Scenes/ActionButton.tscn" id="2_kyqiw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rpqav"]
 
@@ -13,6 +13,12 @@ bg_color = Color(0.34117648, 0.43137255, 0.3647059, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhhdu"]
 bg_color = Color(0.34117648, 0.34117648, 0.43137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bvpx2"]
+bg_color = Color(0.50980395, 0.40392157, 0.5411765, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dewec"]
+bg_color = Color(0.5411765, 0.40392157, 0.40392157, 1)
 
 [node name="Player" type="CharacterBody3D" unique_id=132857172]
 script = ExtResource("1_rpqav")
@@ -37,116 +43,227 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_kyqiw")
 
 [node name="Panel" type="Panel" parent="UI/Head" unique_id=673442440]
 offset_left = 807.0
-offset_top = 10.0
+offset_top = 33.0
 offset_right = 1145.0
-offset_bottom = 109.0
+offset_bottom = 154.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_gntrk")
+metadata/_edit_use_anchors_ = true
 
-[node name="Smile" parent="UI/Head" unique_id=303927249 instance=ExtResource("2_kyqiw")]
+[node name="Smile" parent="UI/Head" unique_id=303927249 groups=["headbuttons"] instance=ExtResource("2_kyqiw")]
 offset_left = 909.88
-offset_top = 31.848
+offset_top = 70.848
 offset_right = 910.12
-offset_bottom = 32.152
+offset_bottom = 71.152
 text = "SMILE
 "
+cooldown = true
+cooldownTime = 10.0
+metadata/_edit_use_anchors_ = true
 
-[node name="Frown" parent="UI/Head" unique_id=1534691277 instance=ExtResource("2_kyqiw")]
+[node name="Frown" parent="UI/Head" unique_id=1534691277 groups=["headbuttons"] instance=ExtResource("2_kyqiw")]
 offset_left = 1064.88
-offset_top = 31.848
+offset_top = 70.848
 offset_right = 1065.12
-offset_bottom = 32.152
+offset_bottom = 71.152
 text = "FROWN
 "
+cooldown = true
+cooldownTime = 10.0
+metadata/_edit_use_anchors_ = true
 
-[node name="Scowl" parent="UI/Head" unique_id=2036705984 instance=ExtResource("2_kyqiw")]
+[node name="Scowl" parent="UI/Head" unique_id=2036705984 groups=["headbuttons"] instance=ExtResource("2_kyqiw")]
 offset_left = 909.88
-offset_top = 86.848
+offset_top = 115.848
 offset_right = 910.12
-offset_bottom = 87.15201
+offset_bottom = 116.152
 text = "SCOWL"
+cooldown = true
+cooldownTime = 10.0
+metadata/_edit_use_anchors_ = true
 
-[node name="Temp" parent="UI/Head" unique_id=556919786 instance=ExtResource("2_kyqiw")]
+[node name="Temp" parent="UI/Head" unique_id=556919786 groups=["headbuttons"] instance=ExtResource("2_kyqiw")]
 offset_left = 1064.88
-offset_top = 86.848
+offset_top = 115.848
 offset_right = 1065.12
-offset_bottom = 87.152
+offset_bottom = 116.152
 text = "temp
 "
+cooldown = true
+cooldownTime = 10.0
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="UI/Head" unique_id=1251332048]
 offset_left = 802.0
-offset_top = 89.0
+offset_top = 123.0
 offset_right = 867.0
-offset_bottom = 123.0
+offset_bottom = 157.0
 rotation = 4.712389
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "HEAD"
-
-[node name="Legs" type="Node" parent="UI" unique_id=2061720366]
-
-[node name="Body" type="Node" parent="UI" unique_id=1178748622]
-
-[node name="LookLeft" parent="UI/Body" unique_id=2107744122 instance=ExtResource("2_kyqiw")]
-offset_left = 900.88
-offset_top = 499.848
-offset_right = 901.12
-offset_bottom = 500.152
-text = "Look Left"
-
-[node name="LookRight" parent="UI/Body" unique_id=1892958522 instance=ExtResource("2_kyqiw")]
-offset_left = 1066.88
-offset_top = 498.848
-offset_right = 1067.12
-offset_bottom = 499.152
-text = "Look Right
-"
+metadata/_edit_use_anchors_ = true
 
 [node name="Arms" type="Node" parent="UI" unique_id=1553962005]
 
 [node name="Panel" type="Panel" parent="UI/Arms" unique_id=683486170]
-offset_left = 807.0
-offset_top = 134.0
-offset_right = 1144.9999
-offset_bottom = 233.0
+offset_left = 808.0
+offset_top = 187.0
+offset_right = 1145.9999
+offset_bottom = 308.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_bhhdu")
+metadata/_edit_use_anchors_ = true
 
-[node name="Wave" parent="UI/Arms" unique_id=1535077495 instance=ExtResource("2_kyqiw")]
-offset_left = 909.88
-offset_top = 155.84799
-offset_right = 910.12
-offset_bottom = 156.15201
+[node name="Wave" parent="UI/Arms" unique_id=1535077495 groups=["armbuttons"] instance=ExtResource("2_kyqiw")]
+offset_left = 910.88
+offset_top = 224.84799
+offset_right = 911.12
+offset_bottom = 225.15201
 text = "WAVE"
+metadata/_edit_use_anchors_ = true
 
-[node name="Raise" parent="UI/Arms" unique_id=1388068363 instance=ExtResource("2_kyqiw")]
-offset_left = 1064.88
-offset_top = 155.84799
-offset_right = 1065.12
-offset_bottom = 156.15201
+[node name="Raise" parent="UI/Arms" unique_id=1388068363 groups=["armbuttons"] instance=ExtResource("2_kyqiw")]
+offset_left = 1065.88
+offset_top = 224.84799
+offset_right = 1066.12
+offset_bottom = 225.15201
 text = "RAISE
 "
+metadata/_edit_use_anchors_ = true
 
-[node name="Temp2" parent="UI/Arms" unique_id=1330958324 instance=ExtResource("2_kyqiw")]
-offset_left = 909.88
-offset_top = 210.84799
-offset_right = 910.12
-offset_bottom = 211.15201
+[node name="Temp2" parent="UI/Arms" unique_id=1330958324 groups=["armbuttons"] instance=ExtResource("2_kyqiw")]
+offset_left = 910.88
+offset_top = 269.848
+offset_right = 911.12
+offset_bottom = 270.152
 text = "temp"
+metadata/_edit_use_anchors_ = true
 
-[node name="Temp" parent="UI/Arms" unique_id=1795783451 instance=ExtResource("2_kyqiw")]
-offset_left = 1064.88
-offset_top = 210.84799
-offset_right = 1065.12
-offset_bottom = 211.15201
+[node name="Temp" parent="UI/Arms" unique_id=1795783451 groups=["armbuttons"] instance=ExtResource("2_kyqiw")]
+offset_left = 1065.88
+offset_top = 269.848
+offset_right = 1066.12
+offset_bottom = 270.152
 text = "temp
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="UI/Arms" unique_id=1597864110]
-offset_left = 802.0
-offset_top = 217.0
-offset_right = 869.0
-offset_bottom = 251.0
+offset_left = 803.0
+offset_top = 281.0
+offset_right = 870.0
+offset_bottom = 315.0
 rotation = 4.712389
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "ARMS"
+metadata/_edit_use_anchors_ = true
+
+[node name="Body" type="Node" parent="UI" unique_id=961744284]
+
+[node name="Panel" type="Panel" parent="UI/Body" unique_id=1183880720]
+offset_left = 807.0
+offset_top = 341.0
+offset_right = 1144.9999
+offset_bottom = 462.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bvpx2")
+metadata/_edit_use_anchors_ = true
+
+[node name="LookLeft" parent="UI/Body" unique_id=1434892228 groups=["bodybuttons"] instance=ExtResource("2_kyqiw")]
+offset_left = 909.88
+offset_top = 378.848
+offset_right = 910.12
+offset_bottom = 379.152
+text = "LOOK LEFT"
+metadata/_edit_use_anchors_ = true
+
+[node name="LookRight" parent="UI/Body" unique_id=1843063639 groups=["bodybuttons"] instance=ExtResource("2_kyqiw")]
+offset_left = 1064.88
+offset_top = 378.848
+offset_right = 1065.12
+offset_bottom = 379.152
+text = "LOOK RIGHT"
+metadata/_edit_use_anchors_ = true
+
+[node name="Temp2" parent="UI/Body" unique_id=2003715975 groups=["bodybuttons"] instance=ExtResource("2_kyqiw")]
+offset_left = 909.88
+offset_top = 423.848
+offset_right = 910.12
+offset_bottom = 424.152
+text = "temp"
+metadata/_edit_use_anchors_ = true
+
+[node name="Temp" parent="UI/Body" unique_id=641508953 groups=["bodybuttons"] instance=ExtResource("2_kyqiw")]
+offset_left = 1064.88
+offset_top = 423.848
+offset_right = 1065.12
+offset_bottom = 424.152
+text = "temp
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="UI/Body" unique_id=919023458]
+offset_left = 802.0
+offset_top = 435.0
+offset_right = 869.0
+offset_bottom = 469.0
+rotation = 4.712389
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "BODY"
+metadata/_edit_use_anchors_ = true
+
+[node name="Legs" type="Node" parent="UI" unique_id=890217634]
+
+[node name="Panel" type="Panel" parent="UI/Legs" unique_id=1756370799]
+offset_left = 807.0
+offset_top = 495.0
+offset_right = 1144.9999
+offset_bottom = 616.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dewec")
+metadata/_edit_use_anchors_ = true
+
+[node name="StepAhead" parent="UI/Legs" unique_id=1027234193 groups=["legbuttons"] instance=ExtResource("2_kyqiw")]
+offset_left = 909.88
+offset_top = 532.848
+offset_right = 910.12
+offset_bottom = 533.152
+text = "STEP AHEAD"
+metadata/_edit_use_anchors_ = true
+
+[node name="StepBack" parent="UI/Legs" unique_id=933660152 groups=["legbuttons"] instance=ExtResource("2_kyqiw")]
+offset_left = 1064.88
+offset_top = 532.848
+offset_right = 1065.12
+offset_bottom = 533.152
+text = "STEP BACK"
+metadata/_edit_use_anchors_ = true
+
+[node name="WalkAhead" parent="UI/Legs" unique_id=201798106 groups=["legbuttons"] instance=ExtResource("2_kyqiw")]
+offset_left = 909.88
+offset_top = 577.848
+offset_right = 910.12
+offset_bottom = 578.152
+text = "WALK AHEAD"
+metadata/_edit_use_anchors_ = true
+
+[node name="WalkBack" parent="UI/Legs" unique_id=151463539 groups=["legbuttons"] instance=ExtResource("2_kyqiw")]
+offset_left = 1064.88
+offset_top = 577.848
+offset_right = 1065.12
+offset_bottom = 578.152
+text = "WALK BACK"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="UI/Legs" unique_id=461094721]
+offset_left = 802.0
+offset_top = 585.0
+offset_right = 869.0
+offset_bottom = 619.0
+rotation = 4.712389
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "LEGS"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="UI/Body/LookLeft" to="." method="_on_look_left_pressed"]
+[connection signal="pressed" from="UI/Body/LookRight" to="." method="_on_look_right_pressed"]

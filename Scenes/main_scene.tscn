@@ -8,6 +8,12 @@ size = Vector3(10, 1, 10)
 [sub_resource type="BoxShape3D" id="BoxShape3D_52fb6"]
 size = Vector3(10, 1, 10)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6l7je"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_52fb6"]
+material = SubResource("StandardMaterial3D_6l7je")
+
 [node name="MainScene" type="Node" unique_id=1933950498]
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=757283732]
@@ -23,3 +29,7 @@ shape = SubResource("BoxShape3D_52fb6")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2081539916]
 transform = Transform3D(1, 0, 0, 0, 0.8528914, 0.52208835, 0, -0.52208835, 0.8528914, 0, 2.546642, 3.3036277)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1027189123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.1180224)
+mesh = SubResource("BoxMesh_52fb6")

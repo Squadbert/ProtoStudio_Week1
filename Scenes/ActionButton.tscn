@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bg78vfavq2rok"]
 
+[ext_resource type="Script" uid="uid://coadmpgtca5ii" path="res://Scripts/actionButton.gd" id="1_puxnu"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_20rfi"]
 bg_color = Color(0.6830772, 0.6830774, 0.6830771, 1)
 
@@ -8,6 +10,9 @@ bg_color = Color(0.3328808, 0.33288068, 0.33288068, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kyqiw"]
 bg_color = Color(0.4083297, 0.40832937, 0.40832946, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gbcpq"]
+bg_color = Color(0.6064914, 0.1740767, 0.26871225, 1)
 
 [node name="Button" type="Button" unique_id=303927249]
 anchors_preset = -1
@@ -26,8 +31,23 @@ theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_20rfi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_p3102")
 theme_override_styles/hover = SubResource("StyleBoxFlat_kyqiw")
 text = "TEST"
+script = ExtResource("1_puxnu")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=2000185989]
+visible = false
+layout_mode = 0
+offset_left = 13.0
+offset_top = 28.0
+offset_right = 137.0
+offset_bottom = 33.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_gbcpq")
+max_value = 10.0
+value = 10.0
+show_percentage = false
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
