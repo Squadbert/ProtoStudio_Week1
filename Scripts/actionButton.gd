@@ -1,8 +1,10 @@
 extends Button
+class_name ActionButton
 
 @export var cooldown: bool
 @export var cooldownTime: float
-var startTimer: bool = false
+@export var makeBarVisible: bool = true
+var ongoing: bool = false
 var cooldownTimeInternal: float
 
 func _ready() -> void:
@@ -11,7 +13,7 @@ func _ready() -> void:
 	cooldownTimeInternal = cooldownTime
 
 func _process(delta: float) -> void:
-	if startTimer:
+	if ongoing:
 		if cooldownTimeInternal <= 0.0:
 			endTimer()
 			return
@@ -20,15 +22,17 @@ func _process(delta: float) -> void:
 
 func beginTimer():
 	if cooldown:
-		startTimer = true
-		$ProgressBar.visible = true
+		ongoing = true
+		if makeBarVisible:
+			$ProgressBar.visible = true
 		$ProgressBar.value = cooldownTime
 		cooldownTimeInternal = cooldownTime
 
 func endTimer():
 	if cooldown:
-		startTimer = false
-		$ProgressBar.visible = false
+		ongoing = false
+		if makeBarVisible:
+			$ProgressBar.visible = false
 		$ProgressBar.value = cooldownTime
 		cooldownTimeInternal = cooldownTime
 
