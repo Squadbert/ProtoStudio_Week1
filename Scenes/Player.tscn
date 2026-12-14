@@ -283,6 +283,11 @@ theme_override_font_sizes/font_size = 24
 text = "LEGS"
 metadata/_edit_use_anchors_ = true
 
+[connection signal="gui_input" from="UI/Head/Smile" to="." method="_on_smile_gui_input"]
+[connection signal="gui_input" from="UI/Head/Frown" to="." method="_on_frown_gui_input"]
+[connection signal="gui_input" from="UI/Head/Scowl" to="." method="_on_scowl_gui_input"]
+[connection signal="gui_input" from="UI/Arms/Wave" to="." method="_on_wave_gui_input"]
+[connection signal="gui_input" from="UI/Arms/Raise" to="." method="_on_raise_gui_input"]
 [connection signal="gui_input" from="UI/Body/LookLeft" to="." method="_on_look_left_gui_input"]
 [connection signal="gui_input" from="UI/Body/LookRight" to="." method="_on_look_right_gui_input"]
 [connection signal="gui_input" from="UI/Legs/StepAhead" to="." method="_on_step_ahead_gui_input"]
