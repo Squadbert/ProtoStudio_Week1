@@ -8,6 +8,9 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kyqiw"]
 bg_color = Color(0.8560673, 0.8560673, 0.856067, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gntrk"]
+bg_color = Color(0, 0.69143635, 3.85046e-07, 1)
+
 [node name="Player" type="CharacterBody3D" unique_id=132857172]
 script = ExtResource("1_rpqav")
 
@@ -28,6 +31,13 @@ offset_bottom = 648.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_kyqiw")
 
 [node name="Head" type="Node" parent="UI" unique_id=143560466]
+
+[node name="Panel2" type="Panel" parent="UI/Head" unique_id=673442440]
+offset_left = 812.0
+offset_top = 10.0
+offset_right = 1140.0
+offset_bottom = 109.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gntrk")
 
 [node name="Smile" parent="UI/Head" unique_id=303927249 instance=ExtResource("2_kyqiw")]
 offset_left = 891.88
@@ -67,16 +77,16 @@ text = "temp
 [node name="Body" type="Node" parent="UI" unique_id=1178748622]
 
 [node name="LookLeft" parent="UI/Body" unique_id=2107744122 instance=ExtResource("2_kyqiw")]
-offset_left = 251.0
-offset_top = 387.0
-offset_right = 251.23999
-offset_bottom = 387.30402
+offset_left = 900.88
+offset_top = 499.848
+offset_right = 901.12
+offset_bottom = 500.152
 text = "Look Left"
 
 [node name="LookRight" parent="UI/Body" unique_id=1892958522 instance=ExtResource("2_kyqiw")]
-offset_left = 451.0
-offset_top = 389.0
-offset_right = 451.24
-offset_bottom = 389.30402
+offset_left = 1066.88
+offset_top = 498.848
+offset_right = 1067.12
+offset_bottom = 499.152
 text = "Look Right
 "
