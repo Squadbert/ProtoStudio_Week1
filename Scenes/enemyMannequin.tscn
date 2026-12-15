@@ -122,21 +122,102 @@ tracks/0/path = NodePath("Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Ske
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0.996195, 0.087156)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Skeleton3D:Arm_Lower_Bone_R_04")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 4.3648015e-08, -4.3774683e-08, -0.0014490645, 0.99999905)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Skeleton3D:Hand_Bone_R_05")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 2.7837878e-08, 1.9760226e-07, 0.08079115, 0.9967311)
 
-[sub_resource type="Animation" id="Animation_88eh5"]
-resource_name = "wave_raiseHand"
+[sub_resource type="Animation" id="Animation_vqcqd"]
+resource_name = "wave_lowerHand"
+length = 2.5
 tracks/0/type = "rotation_3d"
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath("Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Skeleton3D:Arm_Upper_Bone_R_03")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0.996195, 0.087156, 0.5, 1, 0, 0, 0.642788, 0.766044)
+tracks/0/keys = PackedFloat32Array(1.5, 1, 0, 0, 0.642788, 0.766044, 2.5, 1, 0, 0, 0.996195, 0.087156)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Skeleton3D:Arm_Lower_Bone_R_04")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0.5, 1, 0, 0, -0.642788, 0.766044, 1.5, 1, 4.364801e-08, -4.377468e-08, -0.0014490644, 0.9999989, 2.5, 1, 4.3648015e-08, -4.3774683e-08, -0.0014490645, 0.99999905)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Skeleton3D:Hand_Bone_R_05")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.704779, -0.057324, 0.057324, 0.704779, 0.5, 1, 2.7837878e-08, 1.9760225e-07, 0.08079115, 0.99673104, 1.5, 1, 2.7837881e-08, 1.9760228e-07, 0.08079116, 0.99673116, 2.5, 1, 2.7837878e-08, 1.9760226e-07, 0.08079115, 0.9967311)
+
+[sub_resource type="Animation" id="Animation_88eh5"]
+resource_name = "wave_raiseHand"
+length = 2.5
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Skeleton3D:Arm_Upper_Bone_R_03")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0.996195, 0.087156, 1, 1, 0, 0, 0.642788, 0.766044)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Skeleton3D:Arm_Lower_Bone_R_04")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 4.3648015e-08, -4.3774683e-08, -0.0014490645, 0.99999905, 1, 1, 4.364801e-08, -4.377468e-08, -0.0014490644, 0.9999989, 2, 1, 0, 0, -0.642788, 0.766044)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Skeleton3D:Hand_Bone_R_05")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 2.7837878e-08, 1.9760226e-07, 0.08079115, 0.9967311, 1, 1, 2.7837881e-08, 1.9760228e-07, 0.08079116, 0.99673116, 2, 1, 2.7837878e-08, 1.9760225e-07, 0.08079115, 0.99673104, 2.5, 1, 0.704779, -0.057324, 0.057324, 0.704779)
+
+[sub_resource type="Animation" id="Animation_l1ayt"]
+resource_name = "wave_wave"
+length = 3.0000000000000004
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Skeleton3D:Arm_Upper_Bone_R_03")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 1.0658143e-14, -2.6645357e-15, 0.6427881, 0.76604414)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Skeleton3D:Arm_Lower_Bone_R_04")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -2.1345777e-15, 1.7763573e-15, -0.6427881, 0.76604414, 0.75, 1, 0, 0, -0.34202, 0.939693, 1.5, 1, -9.2426075e-15, -3.552714e-15, -0.64278805, 0.7660442, 2.25, 1, 0, 0, -0.866025, 0.5, 3, 1, -1.634283e-14, -3.5527137e-15, -0.64278793, 0.76604414)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Skeleton3D:Hand_Bone_R_05")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.7047794, -0.057324033, 0.05732403, 0.7047794)
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bbnhf"]
 _data = {
 &"RESET": SubResource("Animation_70pro"),
-&"wave_raiseHand": SubResource("Animation_88eh5")
+&"wave_lowerHand": SubResource("Animation_vqcqd"),
+&"wave_raiseHand": SubResource("Animation_88eh5"),
+&"wave_wave": SubResource("Animation_l1ayt")
 }
 
 [node name="Sketchfab_model" type="Node3D" unique_id=1783290310]
@@ -197,7 +278,7 @@ bones/5/parent = 4
 bones/5/rest = Transform3D(0.9999958, 0.0028981254, -8.7675765e-08, -0.0028981254, 0.9999958, -8.7169056e-08, 8.742277e-08, 8.742279e-08, 1, 5.335067, 1.9073486e-06, 4.2351647e-22)
 bones/5/enabled = true
 bones/5/position = Vector3(5.335067, 1.9073486e-06, 4.2351647e-22)
-bones/5/rotation = Quaternion(4.3648015e-08, -4.3774683e-08, -0.0014490644, 0.999999)
+bones/5/rotation = Quaternion(4.364801e-08, -4.377468e-08, -0.0014490644, 0.9999989)
 bones/5/scale = Vector3(1, 1, 1)
 bones/5/skin_scale = Vector3(1, 1, 1)
 bones/6/name = "Hand_Bone_R_05"
@@ -205,7 +286,7 @@ bones/6/parent = 5
 bones/6/rest = Transform3D(0.98694587, -0.16105412, 3.9841075e-07, 0.16105415, 0.9869457, -2.3564722e-08, -3.8941462e-07, 8.742279e-08, 1, 5.0432043, -3.8146973e-06, -4.5474735e-13)
 bones/6/enabled = true
 bones/6/position = Vector3(5.0432043, -3.8146973e-06, -4.5474735e-13)
-bones/6/rotation = Quaternion(2.7837878e-08, 1.9760226e-07, 0.08079115, 0.9967311)
+bones/6/rotation = Quaternion(2.7837881e-08, 1.9760228e-07, 0.08079116, 0.99673116)
 bones/6/scale = Vector3(1.0000002, 1.0000001, 1)
 bones/6/skin_scale = Vector3(1, 1, 1)
 bones/7/name = "Arm_Upper_Bone_L_06"
