@@ -6,12 +6,12 @@
 
 [node name="Sketchfab_Scene" parent="." unique_id=299431151 instance=ExtResource("1_70pro")]
 
-[node name="Skeleton3D" parent="Sketchfab_Scene/Sketchfab_model/Mannequin_Animation_FBX/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(299431151, 656637335) index="0" unique_id=1929520518]
+[node name="Skeleton3D" parent="Sketchfab_Scene/Sketchfab_model/Mannequin_Animation_FBX/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(299431151, 1247823599) index="0" unique_id=906683668]
 bones/2/rotation = Quaternion(-2.9381455e-21, -4.229325e-28, 1.4501934e-07, 1)
 bones/3/rotation = Quaternion(-6.485096e-21, -1.6479181e-27, 2.5216224e-07, 1)
-bones/4/rotation = Quaternion(1.7763568e-15, 0, 0.9961947, 0.08715594)
-bones/5/rotation = Quaternion(4.364801e-08, -4.377468e-08, -0.0014490644, 0.9999989)
-bones/6/rotation = Quaternion(2.7837881e-08, 1.9760228e-07, 0.08079116, 0.99673116)
+bones/4/rotation = Quaternion(0, 0, 0.996195, 0.087156)
+bones/5/rotation = Quaternion(4.3648015e-08, -4.3774683e-08, -0.0014490644, 0.999999)
+bones/6/rotation = Quaternion(2.7837878e-08, 1.9760226e-07, 0.08079115, 0.9967311)
 bones/7/rotation = Quaternion(0, 0, -0.996195, 0.087156)
 bones/8/rotation = Quaternion(5.410016e-18, -3.7331203e-15, 0.001449196, 0.999999)
 bones/9/rotation = Quaternion(7.512746e-15, 4.7375933e-15, -0.08079153, 0.99673104)
@@ -22,7 +22,7 @@ bones/13/rotation = Quaternion(6.605715e-08, -6.289877e-05, 0.99999994, -0.00035
 bones/14/rotation = Quaternion(2.801417e-05, 1.9970376e-09, 7.128719e-05, 1)
 bones/15/rotation = Quaternion(-0.0008970668, -0.53729874, -0.0014733737, 0.8433903)
 
-[node name="Object_7" parent="Sketchfab_Scene/Sketchfab_model/Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Skeleton3D" index="0" unique_id=1255605189]
+[node name="Object_7" parent="Sketchfab_Scene/Sketchfab_model/Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Skeleton3D" index="0" unique_id=1122943694]
 blend_shapes/morph_3 = 0.3
 blend_shapes/morph_4 = 0.3
 
