@@ -1,15 +1,39 @@
 [gd_scene format=3 uid="uid://dwnfe3ctda6tl"]
 
-[ext_resource type="PackedScene" uid="uid://bax2m0echhakv" path="res://Assets/Mannequin/scene.gltf" id="1_70pro"]
+[ext_resource type="PackedScene" uid="uid://bax2m0echhakv" path="res://Assets/Mannequin/scene.gltf" id="1_6tcn3"]
 
-[node name="EnemyMannequin" type="Node3D" unique_id=460251067]
+[sub_resource type="Animation" id="Animation_884c1"]
+length = 0.001
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sketchfab_model/Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Skeleton3D:Arm_Upper_Bone_R_03")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0.996195, 0.087156)
 
-[node name="Sketchfab_Scene" parent="." unique_id=299431151 instance=ExtResource("1_70pro")]
+[sub_resource type="Animation" id="Animation_6tcn3"]
+resource_name = "raiseArm"
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sketchfab_model/Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Skeleton3D:Arm_Upper_Bone_R_03")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0.996195, 0.087156, 0.5, 1, 0, 0, 0.642788, 0.766044)
 
-[node name="Skeleton3D" parent="Sketchfab_Scene/Sketchfab_model/Mannequin_Animation_FBX/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(299431151, 1247823599) index="0" unique_id=906683668]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_884c1"]
+_data = {
+&"RESET": SubResource("Animation_884c1"),
+&"raiseArm": SubResource("Animation_6tcn3")
+}
+
+[node name="Sketchfab_Scene" unique_id=1622074647 instance=ExtResource("1_6tcn3")]
+
+[node name="Skeleton3D" parent="Sketchfab_model/Mannequin_Animation_FBX/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(797423044) index="0" unique_id=445890369]
 bones/2/rotation = Quaternion(-2.9381455e-21, -4.229325e-28, 1.4501934e-07, 1)
 bones/3/rotation = Quaternion(-6.485096e-21, -1.6479181e-27, 2.5216224e-07, 1)
-bones/4/rotation = Quaternion(0, 0, 0.996195, 0.087156)
+bones/4/rotation = Quaternion(7.105425e-15, -3.5527124e-15, 0.9961947, 0.08715597)
 bones/5/rotation = Quaternion(4.3648015e-08, -4.3774683e-08, -0.0014490644, 0.999999)
 bones/6/rotation = Quaternion(2.7837878e-08, 1.9760226e-07, 0.08079115, 0.9967311)
 bones/7/rotation = Quaternion(0, 0, -0.996195, 0.087156)
@@ -22,8 +46,9 @@ bones/13/rotation = Quaternion(6.605715e-08, -6.289877e-05, 0.99999994, -0.00035
 bones/14/rotation = Quaternion(2.801417e-05, 1.9970376e-09, 7.128719e-05, 1)
 bones/15/rotation = Quaternion(-0.0008970668, -0.53729874, -0.0014733737, 0.8433903)
 
-[node name="Object_7" parent="Sketchfab_Scene/Sketchfab_model/Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Skeleton3D" index="0" unique_id=1122943694]
+[node name="Object_7" parent="Sketchfab_model/Mannequin_Animation_FBX/Object_2/RootNode/Object_4/Skeleton3D" index="0" unique_id=1531614134]
 blend_shapes/morph_3 = 0.3
 blend_shapes/morph_4 = 0.3
 
-[editable path="Sketchfab_Scene"]
+[node name="AnimationMain" type="AnimationPlayer" parent="." index="2" unique_id=213327748]
+libraries/ = SubResource("AnimationLibrary_884c1")
