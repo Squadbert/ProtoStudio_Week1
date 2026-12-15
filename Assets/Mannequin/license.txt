@@ -1,0 +1,11 @@
+Model Information:
+* title:	Mannequin: Anatomy Aid (Free download)
+* source:	https://sketchfab.com/3d-models/mannequin-anatomy-aid-free-download-2f67c4384e7f4a5b86d84ae9199b7d3b
+* author:	Rob Allen (https://sketchfab.com/roba)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Mannequin: Anatomy Aid (Free download)" (https://sketchfab.com/3d-models/mannequin-anatomy-aid-free-download-2f67c4384e7f4a5b86d84ae9199b7d3b) by Rob Allen (https://sketchfab.com/roba) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
