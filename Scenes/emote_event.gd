@@ -3,25 +3,41 @@ extends Node3D
 @export var headEmote: String
 @export var armsEmote: String
 var player: CharacterBody3D
-var lenienceTimer: float = 5.0
+var lenienceTimer: float
+var emotedCorrectly: bool = false
+var checkForCorrectEmotions: bool = false
+var hasFinishedChecking: bool = false
+
+signal player_nearby()
+signal emoted_incorrectly()
 
 func _process(delta: float) -> void:
-	if player && lenienceTimer <= 0.0:
+	if !player || hasFinishedChecking:
+		return
+	if checkForCorrectEmotions:
 		if checkIfRightEmotes():
 			print("Emoted correctly :)")
 		else:
-			print("Emoted incorrectly :(")
-	if lenienceTimer > 0.0:
+			if !emotedCorrectly:
+				emotedCorrectly = true
+				emoted_incorrectly.emit()
+	elif lenienceTimer > 0.0:
 		print("Lenience")
 		lenienceTimer -= delta
+	elif lenienceTimer <= 0.0 && !checkForCorrectEmotions:
+		checkForCorrectEmotions = true
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is Player:
 		player = body
+		emotedCorrectly = false
+		player_nearby.emit()
+		lenienceTimer = 5.0
 
 func _on_area_3d_body_exited(body: Node3D) -> void:
 	if body is Player:
 		player = null
+		lenienceTimer = 5.0
 
 func checkIfRightEmotes():
 	var actionArray:Array[String] = player.convertActionsToString()

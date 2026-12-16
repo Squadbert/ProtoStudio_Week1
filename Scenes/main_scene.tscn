@@ -1,19 +1,13 @@
 [gd_scene format=3 uid="uid://d4l68r4ot56j7"]
 
 [ext_resource type="PackedScene" uid="uid://cq8kshlijspdh" path="res://Scenes/Player.tscn" id="1_52fb6"]
-[ext_resource type="PackedScene" uid="uid://dcv00a638yws5" path="res://Scenes/EmoteEvent.tscn" id="2_6l7je"]
+[ext_resource type="PackedScene" uid="uid://dwnfe3ctda6tl" path="res://Scenes/enemyMannequin.tscn" id="2_6l7je"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_2ia5b"]
 size = Vector3(10, 1, 10)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_52fb6"]
 size = Vector3(10, 1, 10)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6l7je"]
-albedo_color = Color(0, 0, 1, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_52fb6"]
-material = SubResource("StandardMaterial3D_6l7je")
 
 [node name="MainScene" type="Node" unique_id=1933950498]
 
@@ -31,9 +25,5 @@ shape = SubResource("BoxShape3D_52fb6")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2081539916]
 transform = Transform3D(1, 0, 0, 0, 0.8528914, 0.52208835, 0, -0.52208835, 0.8528914, 0, 2.546642, 3.3036277)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1027189123]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.1180224)
-mesh = SubResource("BoxMesh_52fb6")
-
-[node name="EmoteEvent" parent="." unique_id=311800122 instance=ExtResource("2_6l7je")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0018764734, -0.4441995, -3.2678201)
+[node name="Sketchfab_model" parent="." unique_id=1783290310 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 0, -0.05, -2.1855695e-09, -0.35764349, -0.5000001, -4.671154)
