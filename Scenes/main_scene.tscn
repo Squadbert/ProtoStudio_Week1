@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cq8kshlijspdh" path="res://Scenes/Player.tscn" id="1_52fb6"]
 [ext_resource type="PackedScene" uid="uid://dwnfe3ctda6tl" path="res://Scenes/enemyMannequin.tscn" id="2_6l7je"]
+[ext_resource type="PackedScene" uid="uid://d44ebmyidcho" path="res://Scenes/TextManager.tscn" id="3_jv6wh"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_2ia5b"]
 size = Vector3(10, 1, 10)
@@ -27,3 +28,13 @@ transform = Transform3D(1, 0, 0, 0, 0.8528914, 0.52208835, 0, -0.52208835, 0.852
 
 [node name="Sketchfab_model" parent="." unique_id=1783290310 instance=ExtResource("2_6l7je")]
 transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 0, -0.05, -2.1855695e-09, -0.35764349, -0.5000001, -4.671154)
+headEmote = "Smile"
+armsEmote = "Wave"
+
+[node name="EnemyMannequin" parent="." unique_id=258694381 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 0, -0.05, -2.1855695e-09, 0.7639725, -0.5, -4.676037)
+headEmote = "Smile"
+armsEmote = "Wave"
+
+[node name="TextManager" parent="." unique_id=1408670401 instance=ExtResource("3_jv6wh")]
+visible = false

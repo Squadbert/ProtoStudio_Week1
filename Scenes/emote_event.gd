@@ -1,24 +1,26 @@
 extends Node3D
 
-@export var headEmote: String
-@export var armsEmote: String
+var headEmote: String
+var armsEmote: String
 var player: CharacterBody3D
 var lenienceTimer: float
 var emotedCorrectly: bool = false
 var checkForCorrectEmotions: bool = false
 var hasFinishedChecking: bool = false
+var textTimer: float = 3.0
+var displayGood: bool = false
+var writtenToLabel: int = -1
 
-signal player_nearby()
+signal player_nearby(player:Player)
+signal player_left(player:Player)
 signal emoted_incorrectly()
-
-func _ready() -> void:
-	$UI/Label.text = headEmote.to_upper() + "\nAND\n" + armsEmote.to_upper()
 
 func _process(delta: float) -> void:
 	if !player || hasFinishedChecking:
-		$UI/Label.visible = false
+		if writtenToLabel != -1:
+			displayGoodText(delta)
 		return
-	if checkForCorrectEmotions:
+	elif checkForCorrectEmotions:
 		if checkIfRightEmotes():
 			print("Emoted correctly :)")
 		else:
@@ -31,22 +33,38 @@ func _process(delta: float) -> void:
 	elif lenienceTimer <= 0.0 && !checkForCorrectEmotions:
 		checkForCorrectEmotions = true
 
+func setHeadEmote(emote:String):
+	headEmote = emote
+
+func setArmsEmote(emote:String):
+	armsEmote = emote
+
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is Player:
-		$UI/Label.visible = true
-		player = body
-		emotedCorrectly = false
-		player_nearby.emit()
-		lenienceTimer = 5.0
+		if !hasFinishedChecking:
+			writtenToLabel = TextManager.addText(headEmote.to_upper() + "\nAND\n" + armsEmote.to_upper())
+			player = body
+			emotedCorrectly = false
+			player_nearby.emit(player)
+			lenienceTimer = 5.0
 
 func _on_area_3d_body_exited(body: Node3D) -> void:
 	if body is Player:
-		$UI/Label.visible = false
-		player = null
-		lenienceTimer = 5.0
+		if !hasFinishedChecking:
+			TextManager.removeText(writtenToLabel)
+			player_left.emit(player)
+			player = null
+			lenienceTimer = 5.0
 
 func checkIfRightEmotes():
-	var actionArray:Array[String] = player.convertActionsToString()
-	if actionArray.has(headEmote) && actionArray.has(armsEmote):
+	var actionArray:Array = player.convertActionsToString()
+	actionArray = actionArray.map(func(x): return x.to_lower())
+	if actionArray.has(headEmote.to_lower()) && actionArray.has(armsEmote.to_lower()):
 		return true
 	return false
+
+func displayGoodText(delta: float):
+	TextManager.addText("GOOD", writtenToLabel)
+	textTimer -= delta
+	if textTimer <= 0.0:
+		TextManager.removeText(writtenToLabel)

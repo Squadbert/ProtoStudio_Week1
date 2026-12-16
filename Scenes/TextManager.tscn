@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://d44ebmyidcho"]
+
+[ext_resource type="Script" uid="uid://cyrb4bl0n1akv" path="res://Scripts/TextManager.gd" id="1_v5fkv"]
+
+[node name="TextManager" type="Node2D" unique_id=1408670401]
+script = ExtResource("1_v5fkv")
+
+[node name="UI" type="Node" parent="." unique_id=2100553008]
+
+[node name="Label0" type="Label" parent="UI" unique_id=1235193266]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -324.0
+offset_right = -127.0
+offset_bottom = 321.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.7490196, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 48
+text = "placeholder
+p
+p"
+horizontal_alignment = 1
+
+[node name="Label1" type="Label" parent="UI" unique_id=1087755797]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -124.0
+offset_right = -127.0
+offset_bottom = 323.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.7490196, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 48
+text = "placeholder
+p
+p"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="UI" unique_id=816162732]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = 76.0
+offset_right = -127.0
+offset_bottom = 323.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.7490196, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 48
+text = "placeholder
+p
+p"
+horizontal_alignment = 1

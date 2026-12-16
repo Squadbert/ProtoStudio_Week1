@@ -1,14 +1,22 @@
-extends Node3D
+extends CharacterBody3D
 
+@export var headEmote: String
+@export var armsEmote: String
 @onready var animationPlayer = $AnimationPlayer
 var armIsUp: bool = false
 var numberOfAnimationSequencesPlayed: int = 0
+var isPlayerNearby: bool = false
+var playerChar:Player
 
 func _ready() -> void:
-	pass
+	$EmoteEvent.setHeadEmote(headEmote)
+	$EmoteEvent.setArmsEmote(armsEmote)
 
-func _process(delta: float) -> void:
-	pass
+func _process(_delta: float) -> void:
+	if isPlayerNearby:
+		velocity = Vector3.ZERO
+		rotation.y = atan2((playerChar.global_position.x - global_position.x), 
+			(playerChar.global_position.z - global_position.z))
 
 func waveSequence():
 	numberOfAnimationSequencesPlayed += 1
@@ -32,8 +40,19 @@ func waveSequence():
 	
 	$EmoteEvent.hasFinishedChecking = true
 
-func _on_emote_event_player_nearby() -> void:
+func _on_emote_event_player_nearby(player:Player) -> void:
+	playerChar = player
+	isPlayerNearby = true
 	waveSequence()
+
+func _on_emote_event_player_left(_player: Player) -> void:
+	isPlayerNearby = false
+	playerChar = null
+	numberOfAnimationSequencesPlayed += 1
+	if armIsUp:
+		animationPlayer.play("wave_lowerHand")
+	else:
+		animationPlayer.play("RESET")
 
 func _on_emote_event_emoted_incorrectly() -> void:
 	numberOfAnimationSequencesPlayed += 1
