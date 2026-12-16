@@ -58,5 +58,5 @@ func _on_emote_event_emoted_incorrectly() -> void:
 	numberOfAnimationSequencesPlayed += 1
 	animationPlayer.play("RESET")
 	print("Emoted incorrectly :(")
-	
+	$EmoteEvent.writtenToLabel = TextManager.removeText($EmoteEvent.writtenToLabel)
 	$EmoteEvent.hasFinishedChecking = true

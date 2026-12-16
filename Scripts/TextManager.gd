@@ -4,6 +4,8 @@ extends Node
 @onready var label1 = $UI/Label1
 @onready var label2 = $UI/Label2
 var labels:Array[Label] = []
+var labelOwners:Array[int] = [-1,-1,-1]
+var writingCount:int = 0
 
 func _ready() -> void:
 	label0.visible = false
@@ -14,29 +16,39 @@ func _ready() -> void:
 	labels.append(label2)
 
 func addText(text:String, specificWriting = -1) -> int:
-	if specificWriting > -1 && specificWriting < labels.size():
-		labels[specificWriting].text = text
-		labels[specificWriting].visible = true
-		return specificWriting
+	if specificWriting > -1:
+		for i in range(labels.size()):
+			if labelOwners[i] == specificWriting:
+				labels[i].text = text
+				labels[i].visible = true
+				return specificWriting
+		print("Writing ID no longer valid: ", specificWriting)
+		return -1
 	else:
-		var writingLabel = 0
+		var writingLabel:int = 0
 		for label in labels:
 			if !label.visible:
-				label.text = text
-				label.visible = true
 				break
 			writingLabel += 1
+		
 		if writingLabel >= labels.size():
-			print("Nothing Written! Max dialogue")
-			return -1
-		else:
-			print("Writing to " + str(writingLabel))
-			return writingLabel
+			writingLabel = 0
+			for i in range(1, labels.size()):
+				if labelOwners[i] < labelOwners[writingLabel]:
+					writingLabel = i
+		
+		var newWriting: int = writingCount
+		writingCount += 1
+		labels[writingLabel].text = text
+		labels[writingLabel].visible = true
+		labelOwners[writingLabel] = newWriting
+		return newWriting
 
 func removeText(specificWriting = -1) -> int:
-	if specificWriting > -1 && specificWriting < labels.size():
-		labels[specificWriting].text = ""
-		labels[specificWriting].visible = false
-	else:
-		print("Nonvalid writing number: " + str(specificWriting))
+	for i in range(labels.size()):
+		if labelOwners[i] == specificWriting:
+			labels[i].text = ""
+			labels[i].visible = false
+			labelOwners[i] = -1
+			break
 	return -1

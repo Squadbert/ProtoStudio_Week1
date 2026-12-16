@@ -42,7 +42,12 @@ func setArmsEmote(emote:String):
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is Player:
 		if !hasFinishedChecking:
-			writtenToLabel = TextManager.addText(headEmote.to_upper() + "\nAND\n" + armsEmote.to_upper())
+			var stringToAdd = ""
+			if headEmote != "" && armsEmote != "":
+				stringToAdd = headEmote.to_upper() + "\nAND\n" + armsEmote.to_upper()
+			else:
+				stringToAdd = headEmote.to_upper() + armsEmote.to_upper()
+			writtenToLabel = TextManager.addText(stringToAdd)
 			player = body
 			emotedCorrectly = false
 			player_nearby.emit(player)
@@ -64,7 +69,8 @@ func checkIfRightEmotes():
 	return false
 
 func displayGoodText(delta: float):
-	TextManager.addText("GOOD", writtenToLabel)
-	textTimer -= delta
-	if textTimer <= 0.0:
-		TextManager.removeText(writtenToLabel)
+	if textTimer > 0.0:
+		writtenToLabel = TextManager.addText("GOOD", writtenToLabel)
+		textTimer -= delta
+	elif textTimer <= 0.0:
+		writtenToLabel = TextManager.removeText(writtenToLabel)
