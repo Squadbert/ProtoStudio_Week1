@@ -11,8 +11,12 @@ var hasFinishedChecking: bool = false
 signal player_nearby()
 signal emoted_incorrectly()
 
+func _ready() -> void:
+	$UI/Label.text = headEmote.to_upper() + "\nAND\n" + armsEmote.to_upper()
+
 func _process(delta: float) -> void:
 	if !player || hasFinishedChecking:
+		$UI/Label.visible = false
 		return
 	if checkForCorrectEmotions:
 		if checkIfRightEmotes():
@@ -29,6 +33,7 @@ func _process(delta: float) -> void:
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is Player:
+		$UI/Label.visible = true
 		player = body
 		emotedCorrectly = false
 		player_nearby.emit()
@@ -36,6 +41,7 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 
 func _on_area_3d_body_exited(body: Node3D) -> void:
 	if body is Player:
+		$UI/Label.visible = false
 		player = null
 		lenienceTimer = 5.0
 
