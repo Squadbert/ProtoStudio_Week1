@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cwmh2hqyg5ry4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iacmt"]
+albedo_color = Color(0.40335855, 0.32812953, 0.47213978, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3repu"]
+material = SubResource("StandardMaterial3D_iacmt")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wi470"]
+
+[node name="Skyscraper" type="Node3D" unique_id=2057750390]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1258553098]
+transform = Transform3D(5, 0, 0, 0, 30, 0, 0, 0, 5, 0, 15, 0)
+mesh = SubResource("BoxMesh_3repu")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=757343320]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=635125221]
+shape = SubResource("BoxShape3D_wi470")
