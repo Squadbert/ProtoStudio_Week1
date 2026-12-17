@@ -66,7 +66,7 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 			player = body
 			emotedCorrectly = false
 			player_nearby.emit(player)
-			lenienceTimer = 5.0
+			lenienceTimer = 4.0
 
 func _on_area_3d_body_exited(body: Node3D) -> void:
 	if body is Player:
@@ -74,7 +74,7 @@ func _on_area_3d_body_exited(body: Node3D) -> void:
 			TextManager.removeText(writtenToLabel)
 			player_left.emit(player)
 			player = null
-			lenienceTimer = 5.0
+			lenienceTimer = 4.0
 
 func checkIfRightEmotes():
 	var actionArray:Array = player.convertActionsToString()

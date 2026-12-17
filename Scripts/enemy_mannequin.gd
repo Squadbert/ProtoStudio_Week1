@@ -60,13 +60,18 @@ func waveSequence():
 	armIsUp = false
 	
 	$EmoteEvent.hasFinishedChecking = true
+	GameManager.decreaseNumPeopleWatching()
 
 func _on_emote_event_player_nearby(player:Player) -> void:
+	if !$EmoteEvent.hasFinishedChecking:
+		GameManager.increaseNumPeopleWatching()
 	playerChar = player
 	isPlayerNearby = true
 	waveSequence()
 
 func _on_emote_event_player_left(_player: Player) -> void:
+	if !$EmoteEvent.hasFinishedChecking:
+		GameManager.decreaseNumPeopleWatching()
 	isPlayerNearby = false
 	playerChar = null
 	numberOfAnimationSequencesPlayed += 1
@@ -81,4 +86,5 @@ func _on_emote_event_emoted_incorrectly() -> void:
 	animationPlayer.play("RESET")
 	print("Emoted incorrectly :(")
 	#$EmoteEvent.writtenToLabel = TextManager.removeText($EmoteEvent.writtenToLabel)
+	GameManager.decreaseNumPeopleWatching()
 	$EmoteEvent.hasFinishedChecking = true

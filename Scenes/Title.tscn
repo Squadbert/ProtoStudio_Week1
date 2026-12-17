@@ -7,7 +7,7 @@
 script = ExtResource("1_phf2g")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=636917497]
-color = Color(1.6845763e-07, 0.27768454, 1.4439226e-07, 1)
+color = Color(0.021551976, 0.26714522, 0.19241855, 1)
 polygon = PackedVector2Array(0, 0, 1200, 0, 1200, 700, 0, 700)
 
 [node name="Start" parent="." unique_id=303927249 instance=ExtResource("1_tochr")]
@@ -33,6 +33,25 @@ offset_right = 94.0
 offset_bottom = 215.0
 text = "Quit"
 script = null
+
+[node name="Label" type="Label" parent="." unique_id=1609505055]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -574.0
+offset_top = -199.5
+offset_right = 577.0
+offset_bottom = -67.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.5294205, 0.0010044888, 0.66665864, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 96
+text = "HEAD DOWN"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]

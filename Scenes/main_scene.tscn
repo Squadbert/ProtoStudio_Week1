@@ -53,9 +53,70 @@ environment = SubResource("Environment_jv6wh")
 [node name="EnemyMannequin2" parent="Mannequins" unique_id=258694381 instance=ExtResource("2_6l7je")]
 transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, -3.5766287, -0.5, -6.1783466)
 
-[node name="EnemyMannequin" parent="Mannequins" unique_id=1718135547 instance=ExtResource("2_6l7je")]
-transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 1.7452921, -0.5, -11.3497095)
+[node name="EnemyMannequin7" parent="Mannequins" unique_id=200103254 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, -3.615258, -0.5, -16.068094)
+
+[node name="EnemyMannequin" parent="Mannequins" unique_id=1515629668 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 2.8869894, -0.5, -16.582302)
+
+[node name="EnemyMannequin3" parent="Mannequins" unique_id=84827139 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 0.9169233, -0.5, -17.043915)
+
+[node name="EnemyMannequin4" parent="Mannequins" unique_id=1009507063 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, -1.3596976, -0.5, -24.27511)
 wander = true
+
+[node name="EnemyMannequin5" parent="Mannequins" unique_id=2125400704 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 1.9806682, -0.5, -30.74152)
+wander = true
+
+[node name="EnemyMannequin6" parent="Mannequins" unique_id=1779132842 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 0.48301244, -0.5, -32.221413)
+
+[node name="EnemyMannequin8" parent="Mannequins" unique_id=1227790847 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, -0.80050355, -0.5, -32.093582)
+
+[node name="EnemyMannequin9" parent="Mannequins" unique_id=59189670 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, -2.373715, -0.5, -38.15204)
+
+[node name="EnemyMannequin10" parent="Mannequins" unique_id=2027050241 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 3.1067083, -0.5, -41.60946)
+wander = true
+
+[node name="EnemyMannequin11" parent="Mannequins" unique_id=1412002133 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, -1.1537458, -0.5, -46.057182)
+wander = true
+
+[node name="EnemyMannequin12" parent="Mannequins" unique_id=260238842 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, -0.9463637, -0.4999981, -52.077866)
+
+[node name="EnemyMannequin13" parent="Mannequins" unique_id=187211968 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 6.893594, -0.5, -50.357754)
+
+[node name="EnemyMannequin14" parent="Mannequins" unique_id=1961953835 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 19.021313, -0.5, -45.959854)
+wander = true
+
+[node name="EnemyMannequin15" parent="Mannequins" unique_id=292240711 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 30.064068, -0.49999952, -50.635708)
+wander = true
+
+[node name="EnemyMannequin16" parent="Mannequins" unique_id=394065712 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 35.698486, -0.5, -45.094376)
+wander = true
+
+[node name="EnemyMannequin17" parent="Mannequins" unique_id=1590367915 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 3.5694492, -0.5, -9.899883)
+wander = true
+
+[node name="EnemyMannequin18" parent="Mannequins" unique_id=796672210 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 50.848488, -0.4995544, -58.341415)
+
+[node name="EnemyMannequin19" parent="Mannequins" unique_id=1163752263 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 51.58102, -0.49955416, -59.561424)
+
+[node name="EnemyMannequin20" parent="Mannequins" unique_id=551221062 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 50.908466, -0.49955463, -61.196926)
 
 [node name="Environment" type="Node" parent="." unique_id=1803518115]
 

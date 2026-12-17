@@ -20,10 +20,10 @@ func _ready() -> void:
 		node.visible = false
 
 func _process(_delta: float) -> void:
-	for action in ongoingActions:
-		if action.ongoing == false:
-			cancelAction(action)
-			ongoingActions.erase(action)
+	for i in range(ongoingActions.size()-1, -1, -1):
+		if ongoingActions[i].ongoing == false:
+			cancelAction(ongoingActions[i])
+			ongoingActions.remove_at(i)
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():

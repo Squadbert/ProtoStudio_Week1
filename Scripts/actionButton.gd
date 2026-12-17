@@ -17,7 +17,7 @@ func _process(delta: float) -> void:
 		if cooldownTimeInternal <= 0.0:
 			endTimer()
 			return
-		cooldownTimeInternal -= delta
+		cooldownTimeInternal -= delta * (1.0 + (float(GameManager.getNumPeopleWatching()) * 2 / 3))
 		$ProgressBar.value = cooldownTimeInternal
 
 func beginTimer():

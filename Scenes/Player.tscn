@@ -71,7 +71,7 @@ offset_bottom = 71.152
 text = "SMILE
 "
 cooldown = true
-cooldownTime = 10.0
+cooldownTime = 12.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Frown" parent="UI/Head" unique_id=1534691277 groups=["headbuttons"] instance=ExtResource("2_kyqiw")]
@@ -82,7 +82,7 @@ offset_bottom = 71.152
 text = "FROWN
 "
 cooldown = true
-cooldownTime = 10.0
+cooldownTime = 12.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Scowl" parent="UI/Head" unique_id=2036705984 groups=["headbuttons"] instance=ExtResource("2_kyqiw")]
@@ -92,7 +92,7 @@ offset_right = 910.12
 offset_bottom = 116.152
 text = "SCOWL"
 cooldown = true
-cooldownTime = 10.0
+cooldownTime = 12.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Cry" parent="UI/Head" unique_id=556919786 groups=["headbuttons"] instance=ExtResource("2_kyqiw")]
@@ -103,7 +103,7 @@ offset_bottom = 116.152
 text = "CRY
 "
 cooldown = true
-cooldownTime = 10.0
+cooldownTime = 12.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="UI/Head" unique_id=1251332048]
@@ -134,7 +134,7 @@ offset_right = 911.12
 offset_bottom = 225.15201
 text = "WAVE"
 cooldown = true
-cooldownTime = 10.0
+cooldownTime = 12.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Raise" parent="UI/Arms" unique_id=1388068363 groups=["armbuttons"] instance=ExtResource("2_kyqiw")]
@@ -145,7 +145,7 @@ offset_bottom = 225.15201
 text = "RAISE
 "
 cooldown = true
-cooldownTime = 10.0
+cooldownTime = 12.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Extend" parent="UI/Arms" unique_id=1330958324 groups=["armbuttons"] instance=ExtResource("2_kyqiw")]
@@ -155,7 +155,7 @@ offset_right = 911.12
 offset_bottom = 270.152
 text = "EXTEND"
 cooldown = true
-cooldownTime = 10.0
+cooldownTime = 12.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Shrug" parent="UI/Arms" unique_id=1795783451 groups=["armbuttons"] instance=ExtResource("2_kyqiw")]
@@ -166,7 +166,7 @@ offset_bottom = 270.152
 text = "SHRUG
 "
 cooldown = true
-cooldownTime = 10.0
+cooldownTime = 12.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="UI/Arms" unique_id=1597864110]
@@ -273,7 +273,7 @@ offset_right = 910.1201
 offset_bottom = 578.152
 text = "WALK AHEAD"
 cooldown = true
-cooldownTime = 5.0
+cooldownTime = 6.0
 metadata/_edit_use_anchors_ = true
 
 [node name="WalkBack" parent="UI/Legs" unique_id=151463539 groups=["legbuttons"] instance=ExtResource("2_kyqiw")]
@@ -283,7 +283,7 @@ offset_right = 1065.12
 offset_bottom = 578.152
 text = "WALK BACK"
 cooldown = true
-cooldownTime = 5.0
+cooldownTime = 6.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="UI/Legs" unique_id=461094721]
