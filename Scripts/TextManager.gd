@@ -50,5 +50,6 @@ func removeText(specificWriting = -1) -> int:
 			labels[i].text = ""
 			labels[i].visible = false
 			labelOwners[i] = -1
+			print("Successful delete")
 			break
 	return -1
