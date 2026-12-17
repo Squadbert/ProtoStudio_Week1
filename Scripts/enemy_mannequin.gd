@@ -26,13 +26,16 @@ func _process(_delta: float) -> void:
 			(playerChar.global_position.z - global_position.z))
 
 func _physics_process(delta: float) -> void:
-	if wander:
-		if wanderTime <= 0.0:
+	if wander && !isPlayerNearby:
+		if wanderTime < -1.0:
 			wanderDirection = Vector3((rng.randf_range(-1, 1)), 0, (rng.randf_range(-1, 1)))
-			velocity = wanderDirection.normalized() * 1.5
+			velocity = wanderDirection.normalized()
+			rotation.y = atan2(velocity.x, velocity.z)
 			wanderTime = 2.5
-		else:
-			wanderTime -= delta
+		elif wanderTime < 0.0 && wanderTime > -1.0:
+			velocity = Vector3.ZERO
+		
+		wanderTime -= delta
 	
 	move_and_slide()
 

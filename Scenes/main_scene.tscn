@@ -53,6 +53,10 @@ environment = SubResource("Environment_jv6wh")
 [node name="EnemyMannequin2" parent="Mannequins" unique_id=258694381 instance=ExtResource("2_6l7je")]
 transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, -3.5766287, -0.5, -6.1783466)
 
+[node name="EnemyMannequin" parent="Mannequins" unique_id=1718135547 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 1.7452921, -0.5, -11.3497095)
+wander = true
+
 [node name="Environment" type="Node" parent="." unique_id=1803518115]
 
 [node name="Floor" type="Node3D" parent="Environment" unique_id=754929162]
