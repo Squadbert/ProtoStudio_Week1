@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://rx0xnxgv16u1"]
+
+[ext_resource type="Script" uid="uid://kj3f0r3d8i1m" path="res://Scripts/end.gd" id="1_67ibq"]
+[ext_resource type="PackedScene" uid="uid://bg78vfavq2rok" path="res://Scenes/ActionButton.tscn" id="2_70j8v"]
+
+[node name="End" type="Node" unique_id=586795495]
+script = ExtResource("1_67ibq")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=125767383]
+color = Color(0.021551976, 0.26714522, 0.19241855, 1)
+polygon = PackedVector2Array(0, 0, 1200, 0, 1200, 700, 0, 700)
+
+[node name="Quit" parent="." unique_id=1392590782 instance=ExtResource("2_70j8v")]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -94.0
+offset_top = 151.0
+offset_right = 94.0
+offset_bottom = 215.0
+text = "Quit"
+script = null
+
+[node name="Text" type="Label" parent="." unique_id=1088094894]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -574.0
+offset_top = -244.0
+offset_right = 577.0
+offset_bottom = -112.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.5294205, 0.0010044888, 0.66665864, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 48
+text = "You made it home."
+horizontal_alignment = 1
+
+[node name="Text2" type="Label" parent="." unique_id=1690084524]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -574.0
+offset_top = -124.0
+offset_right = 577.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.5294205, 0.0010044888, 0.66665864, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 48
+text = "You made 99999999999 people mad by existing."
+horizontal_alignment = 1
+
+[node name="Text3" type="Label" parent="." unique_id=331176661]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -574.0
+offset_top = -4.0
+offset_right = 577.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.5294205, 0.0010044888, 0.66665864, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 48
+text = "I wish you live a happy, free life."
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]

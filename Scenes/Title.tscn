@@ -22,19 +22,31 @@ offset_bottom = 66.0
 text = "Start"
 script = null
 
+[node name="Credits" parent="." unique_id=863264604 instance=ExtResource("1_tochr")]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -94.0
+offset_top = 102.0
+offset_right = 94.0
+offset_bottom = 166.0
+text = "Credits"
+script = null
+
 [node name="Quit" parent="." unique_id=1392590782 instance=ExtResource("1_tochr")]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -94.0
-offset_top = 151.0
+offset_top = 201.0
 offset_right = 94.0
-offset_bottom = 215.0
+offset_bottom = 265.0
 text = "Quit"
 script = null
 
-[node name="Label" type="Label" parent="." unique_id=1609505055]
+[node name="Title" type="Label" parent="." unique_id=1609505055]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -53,5 +65,39 @@ theme_override_font_sizes/font_size = 96
 text = "HEAD DOWN"
 horizontal_alignment = 1
 
+[node name="CreditsText" type="Label" parent="." unique_id=341039305]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 103.0
+offset_top = 5.0
+offset_right = 765.0
+offset_bottom = 321.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.5294205, 0.0010044888, 0.66665864, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 12
+text = "Game created by Ethan Tenzin Wright
+
+
+Third-party assets:
+This work is based on \"Old Bed\" 
+(https://sketchfab.com/3d-models/old-bed-210be84bcb5449f5a9f66a923c8ae307)
+by donnichols (https://sketchfab.com/donnichols) 
+licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+This work is based on \"Mannequin: Anatomy Aid (Free download)\"
+(https://sketchfab.com/3d-models/mannequin-ana
+tomy-aid-free-download-2f67c4384e7f4a5b86d84ae9199b7d3b) 
+by Rob Allen (https://sketchfab.com/roba) 
+licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+"
+
 [connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
