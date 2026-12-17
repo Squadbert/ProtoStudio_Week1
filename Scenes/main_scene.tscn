@@ -4,6 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://dwnfe3ctda6tl" path="res://Scenes/enemyMannequin.tscn" id="2_6l7je"]
 [ext_resource type="PackedScene" uid="uid://d44ebmyidcho" path="res://Scenes/TextManager.tscn" id="3_jv6wh"]
 [ext_resource type="PackedScene" uid="uid://cwmh2hqyg5ry4" path="res://Scenes/Skyscraper.tscn" id="4_x6ack"]
+[ext_resource type="PackedScene" uid="uid://bhi5amqcnoiqd" path="res://Scenes/House.tscn" id="5_iacmt"]
+[ext_resource type="PackedScene" uid="uid://cpwm412owlrco" path="res://Scenes/PlayerHouse.tscn" id="6_6ev3c"]
+
+[sub_resource type="Environment" id="Environment_jv6wh"]
+background_mode = 1
+background_color = Color(0.014282054, 0.14810812, 0.17893997, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x6ack"]
 albedo_color = Color(0.16607425, 0.41171294, 0.27681476, 1)
@@ -15,23 +21,20 @@ size = Vector3(10, 1, 10)
 [sub_resource type="BoxShape3D" id="BoxShape3D_52fb6"]
 size = Vector3(10, 1, 10)
 
-[sub_resource type="Environment" id="Environment_jv6wh"]
-background_mode = 1
-background_color = Color(0.014282054, 0.14810812, 0.17893997, 1)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_x6ack"]
 size = Vector3(5, 5, 8)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_jv6wh"]
+size = Vector3(5, 5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jv6wh"]
+albedo_color = Color(0.14406255, 0.14406255, 0.14406255, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jv6wh"]
+material = SubResource("StandardMaterial3D_jv6wh")
+size = Vector3(6, 0.01, 55)
+
 [node name="MainScene" type="Node" unique_id=1933950498]
-
-[node name="Floor" type="MeshInstance3D" parent="." unique_id=757283732]
-transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 8, 0, -1, -30)
-mesh = SubResource("BoxMesh_2ia5b")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=1722469980]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=713250260]
-shape = SubResource("BoxShape3D_52fb6")
 
 [node name="Player" parent="." unique_id=1142999999 instance=ExtResource("1_52fb6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
@@ -39,125 +42,313 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2081539916]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 4.511824, -0.5360632)
 
-[node name="Sketchfab_model" parent="." unique_id=1783290310 instance=ExtResource("2_6l7je")]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 0, -0.05, -2.1855695e-09, -0.35764349, -0.5000001, -4.671154)
-headEmote = "Smile"
-armsEmote = "Wave"
-
-[node name="EnemyMannequin" parent="." unique_id=258694381 instance=ExtResource("2_6l7je")]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 0, -0.05, -2.1855695e-09, 0.7639725, -0.5, -4.676037)
-headEmote = "Smile"
-armsEmote = "Wave"
-
 [node name="TextManager" parent="." unique_id=1408670401 instance=ExtResource("3_jv6wh")]
 visible = false
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2123631460]
 environment = SubResource("Environment_jv6wh")
 
-[node name="Skyscrapers" type="Node" parent="." unique_id=175083536]
+[node name="Mannequins" type="Node" parent="." unique_id=1804806533]
 
-[node name="BackRow" type="Node3D" parent="Skyscrapers" unique_id=450186331]
+[node name="EnemyMannequin2" parent="Mannequins" unique_id=258694381 instance=ExtResource("2_6l7je")]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, -3.5766287, -0.5, -6.1783466)
 
-[node name="Skyscraper" parent="Skyscrapers/BackRow" unique_id=2057750390 instance=ExtResource("4_x6ack")]
+[node name="Environment" type="Node" parent="." unique_id=1803518115]
+
+[node name="Floor" type="Node3D" parent="Environment" unique_id=754929162]
+
+[node name="Floor" type="MeshInstance3D" parent="Environment/Floor" unique_id=757283732]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 8, 0, -1, -30)
+mesh = SubResource("BoxMesh_2ia5b")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Floor/Floor" unique_id=1722469980]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Floor/Floor/StaticBody3D" unique_id=713250260]
+shape = SubResource("BoxShape3D_52fb6")
+
+[node name="Floor2" type="Node3D" parent="Environment" unique_id=1056518086]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 0, 0, -48)
+
+[node name="Floor" type="MeshInstance3D" parent="Environment/Floor2" unique_id=1175788572]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 8, 0, -1, -30)
+mesh = SubResource("BoxMesh_2ia5b")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Floor2/Floor" unique_id=523696515]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Floor2/Floor/StaticBody3D" unique_id=2055365454]
+shape = SubResource("BoxShape3D_52fb6")
+
+[node name="Skyscrapers" type="Node" parent="Environment" unique_id=175083536]
+
+[node name="City" type="Node" parent="Environment/Skyscrapers" unique_id=945149093]
+
+[node name="BackRow" type="Node3D" parent="Environment/Skyscrapers/City" unique_id=450186331]
+
+[node name="Skyscraper" parent="Environment/Skyscrapers/City/BackRow" unique_id=2057750390 instance=ExtResource("4_x6ack")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, -0.5, 6.5)
 
-[node name="Skyscraper2" parent="Skyscrapers/BackRow" unique_id=917146017 instance=ExtResource("4_x6ack")]
+[node name="Skyscraper2" parent="Environment/Skyscrapers/City/BackRow" unique_id=917146017 instance=ExtResource("4_x6ack")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 6.5)
 
-[node name="Skyscraper3" parent="Skyscrapers/BackRow" unique_id=2030917525 instance=ExtResource("4_x6ack")]
+[node name="Skyscraper3" parent="Environment/Skyscrapers/City/BackRow" unique_id=2030917525 instance=ExtResource("4_x6ack")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, -0.5, 6.5)
 
-[node name="LeftSide" type="Node3D" parent="Skyscrapers" unique_id=210803372]
+[node name="LeftSide" type="Node3D" parent="Environment/Skyscrapers/City" unique_id=210803372]
 
-[node name="Skyscraper5" parent="Skyscrapers/LeftSide" unique_id=1660338402 instance=ExtResource("4_x6ack")]
+[node name="Skyscraper5" parent="Environment/Skyscrapers/City/LeftSide" unique_id=1660338402 instance=ExtResource("4_x6ack")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -0.5, 1)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Skyscrapers/LeftSide/Skyscraper5" unique_id=762060817]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper5" unique_id=762060817]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Skyscrapers/LeftSide/Skyscraper5/StaticBody3D" unique_id=332545720]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper5/StaticBody3D" unique_id=332545720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
 shape = SubResource("BoxShape3D_x6ack")
 
-[node name="Skyscraper6" parent="Skyscrapers/LeftSide" unique_id=1671688462 instance=ExtResource("4_x6ack")]
+[node name="Skyscraper6" parent="Environment/Skyscrapers/City/LeftSide" unique_id=1671688462 instance=ExtResource("4_x6ack")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -0.5, -6)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Skyscrapers/LeftSide/Skyscraper6" unique_id=1258331816]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper6" unique_id=1258331816]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Skyscrapers/LeftSide/Skyscraper6/StaticBody3D" unique_id=916476262]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper6/StaticBody3D" unique_id=916476262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
 shape = SubResource("BoxShape3D_x6ack")
 
-[node name="Skyscraper7" parent="Skyscrapers/LeftSide" unique_id=1412856499 instance=ExtResource("4_x6ack")]
+[node name="Skyscraper7" parent="Environment/Skyscrapers/City/LeftSide" unique_id=1412856499 instance=ExtResource("4_x6ack")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -0.5, -13)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Skyscrapers/LeftSide/Skyscraper7" unique_id=923083307]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper7" unique_id=923083307]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Skyscrapers/LeftSide/Skyscraper7/StaticBody3D" unique_id=1743383737]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper7/StaticBody3D" unique_id=1743383737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
 shape = SubResource("BoxShape3D_x6ack")
 
-[node name="Skyscraper8" parent="Skyscrapers/LeftSide" unique_id=941734707 instance=ExtResource("4_x6ack")]
+[node name="Skyscraper8" parent="Environment/Skyscrapers/City/LeftSide" unique_id=941734707 instance=ExtResource("4_x6ack")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -0.5, -20)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Skyscrapers/LeftSide/Skyscraper8" unique_id=2123323523]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper8" unique_id=2123323523]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Skyscrapers/LeftSide/Skyscraper8/StaticBody3D" unique_id=1861141138]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper8/StaticBody3D" unique_id=1861141138]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
 shape = SubResource("BoxShape3D_x6ack")
 
-[node name="Skyscraper9" parent="Skyscrapers/LeftSide" unique_id=2139318704 instance=ExtResource("4_x6ack")]
+[node name="Skyscraper9" parent="Environment/Skyscrapers/City/LeftSide" unique_id=2139318704 instance=ExtResource("4_x6ack")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -0.5, -27)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Skyscrapers/LeftSide/Skyscraper9" unique_id=1320976059]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper9" unique_id=1320976059]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Skyscrapers/LeftSide/Skyscraper9/StaticBody3D" unique_id=385000612]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper9/StaticBody3D" unique_id=385000612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
 shape = SubResource("BoxShape3D_x6ack")
 
-[node name="RightSide" type="Node3D" parent="Skyscrapers" unique_id=321074427]
+[node name="Skyscraper10" parent="Environment/Skyscrapers/City/LeftSide" unique_id=1650031834 instance=ExtResource("4_x6ack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -0.5, -34)
 
-[node name="Skyscraper4" parent="Skyscrapers/RightSide" unique_id=2055847504 instance=ExtResource("4_x6ack")]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper10" unique_id=509759941]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper10/StaticBody3D" unique_id=801249775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
+shape = SubResource("BoxShape3D_x6ack")
+
+[node name="Skyscraper11" parent="Environment/Skyscrapers/City/LeftSide" unique_id=448865128 instance=ExtResource("4_x6ack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -0.5, -41)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper11" unique_id=1753480117]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper11/StaticBody3D" unique_id=724028497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
+shape = SubResource("BoxShape3D_x6ack")
+
+[node name="Skyscraper12" parent="Environment/Skyscrapers/City/LeftSide" unique_id=1112034976 instance=ExtResource("4_x6ack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -0.5, -48)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper12" unique_id=1615207803]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper12/StaticBody3D" unique_id=351111433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
+shape = SubResource("BoxShape3D_x6ack")
+
+[node name="Skyscraper13" parent="Environment/Skyscrapers/City/LeftSide" unique_id=370138185 instance=ExtResource("4_x6ack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -0.5, -55)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper13" unique_id=1066146513]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/City/LeftSide/Skyscraper13/StaticBody3D" unique_id=2075210351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
+shape = SubResource("BoxShape3D_x6ack")
+
+[node name="RightSide" type="Node3D" parent="Environment/Skyscrapers/City" unique_id=321074427]
+
+[node name="Skyscraper4" parent="Environment/Skyscrapers/City/RightSide" unique_id=2055847504 instance=ExtResource("4_x6ack")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.5, 1)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Skyscrapers/RightSide/Skyscraper4" unique_id=913229468]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/City/RightSide/Skyscraper4" unique_id=913229468]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Skyscrapers/RightSide/Skyscraper4/StaticBody3D" unique_id=202058737]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/City/RightSide/Skyscraper4/StaticBody3D" unique_id=202058737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
 shape = SubResource("BoxShape3D_x6ack")
 
-[node name="Skyscraper6" parent="Skyscrapers/RightSide" unique_id=405442411 instance=ExtResource("4_x6ack")]
+[node name="Skyscraper6" parent="Environment/Skyscrapers/City/RightSide" unique_id=405442411 instance=ExtResource("4_x6ack")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.5, -6)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Skyscrapers/RightSide/Skyscraper6" unique_id=257589186]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/City/RightSide/Skyscraper6" unique_id=257589186]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Skyscrapers/RightSide/Skyscraper6/StaticBody3D" unique_id=1662664359]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/City/RightSide/Skyscraper6/StaticBody3D" unique_id=1662664359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
 shape = SubResource("BoxShape3D_x6ack")
 
-[node name="Skyscraper7" parent="Skyscrapers/RightSide" unique_id=357932139 instance=ExtResource("4_x6ack")]
+[node name="Skyscraper7" parent="Environment/Skyscrapers/City/RightSide" unique_id=357932139 instance=ExtResource("4_x6ack")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.5, -13)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Skyscrapers/RightSide/Skyscraper7" unique_id=2013864637]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/City/RightSide/Skyscraper7" unique_id=2013864637]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Skyscrapers/RightSide/Skyscraper7/StaticBody3D" unique_id=1568796884]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/City/RightSide/Skyscraper7/StaticBody3D" unique_id=1568796884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
 shape = SubResource("BoxShape3D_x6ack")
 
-[node name="Skyscraper8" parent="Skyscrapers/RightSide" unique_id=1443439529 instance=ExtResource("4_x6ack")]
+[node name="Skyscraper8" parent="Environment/Skyscrapers/City/RightSide" unique_id=1443439529 instance=ExtResource("4_x6ack")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.5, -20)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Skyscrapers/RightSide/Skyscraper8" unique_id=2048945984]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/City/RightSide/Skyscraper8" unique_id=2048945984]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Skyscrapers/RightSide/Skyscraper8/StaticBody3D" unique_id=70167572]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/City/RightSide/Skyscraper8/StaticBody3D" unique_id=70167572]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
 shape = SubResource("BoxShape3D_x6ack")
 
-[node name="Skyscraper9" parent="Skyscrapers/RightSide" unique_id=1095758223 instance=ExtResource("4_x6ack")]
+[node name="Skyscraper9" parent="Environment/Skyscrapers/City/RightSide" unique_id=1095758223 instance=ExtResource("4_x6ack")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.5, -27)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Skyscrapers/RightSide/Skyscraper9" unique_id=367948141]
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/City/RightSide/Skyscraper9" unique_id=367948141]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Skyscrapers/RightSide/Skyscraper9/StaticBody3D" unique_id=337194940]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/City/RightSide/Skyscraper9/StaticBody3D" unique_id=337194940]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
 shape = SubResource("BoxShape3D_x6ack")
+
+[node name="Skyscraper14" parent="Environment/Skyscrapers/City/RightSide" unique_id=375054035 instance=ExtResource("4_x6ack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.5, -34)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/City/RightSide/Skyscraper14" unique_id=823618204]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/City/RightSide/Skyscraper14/StaticBody3D" unique_id=1878457255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
+shape = SubResource("BoxShape3D_x6ack")
+
+[node name="Skyscraper15" parent="Environment/Skyscrapers/City/RightSide" unique_id=1234980473 instance=ExtResource("4_x6ack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -0.5, -41)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/City/RightSide/Skyscraper15" unique_id=1662977991]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/City/RightSide/Skyscraper15/StaticBody3D" unique_id=1048518674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
+shape = SubResource("BoxShape3D_jv6wh")
+
+[node name="Neighborhood" type="Node" parent="Environment/Skyscrapers" unique_id=660965643]
+
+[node name="LeftSide" type="Node3D" parent="Environment/Skyscrapers/Neighborhood" unique_id=512739589]
+
+[node name="Skyscraper14" parent="Environment/Skyscrapers/Neighborhood/LeftSide" unique_id=1223374392 instance=ExtResource("4_x6ack")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.5, -55)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/Neighborhood/LeftSide/Skyscraper14" unique_id=886912378]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/Neighborhood/LeftSide/Skyscraper14/StaticBody3D" unique_id=1630622817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
+shape = SubResource("BoxShape3D_x6ack")
+
+[node name="Skyscraper15" parent="Environment/Skyscrapers/Neighborhood/LeftSide" unique_id=201749192 instance=ExtResource("4_x6ack")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7, -0.5, -55)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/Neighborhood/LeftSide/Skyscraper15" unique_id=1579325875]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/Neighborhood/LeftSide/Skyscraper15/StaticBody3D" unique_id=935161426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
+shape = SubResource("BoxShape3D_x6ack")
+
+[node name="Skyscraper16" parent="Environment/Skyscrapers/Neighborhood/LeftSide" unique_id=268766140 instance=ExtResource("4_x6ack")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 0.7, 0, -1, 0, -4.371139e-08, 14, -0.5, -55)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/Neighborhood/LeftSide/Skyscraper16" unique_id=1491222778]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/Neighborhood/LeftSide/Skyscraper16/StaticBody3D" unique_id=1047026860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
+shape = SubResource("BoxShape3D_x6ack")
+
+[node name="Skyscraper17" parent="Environment/Skyscrapers/Neighborhood/LeftSide" unique_id=1912950800 instance=ExtResource("4_x6ack")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 0.6, 0, -1, 0, -4.371139e-08, 21, -0.5, -55)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/Neighborhood/LeftSide/Skyscraper17" unique_id=20040570]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/Neighborhood/LeftSide/Skyscraper17/StaticBody3D" unique_id=158342411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
+shape = SubResource("BoxShape3D_x6ack")
+
+[node name="Skyscraper18" parent="Environment/Skyscrapers/Neighborhood/LeftSide" unique_id=2022099026 instance=ExtResource("4_x6ack")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 0.4, 0, -1, 0, -4.371139e-08, 30, -0.5, -55)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/Neighborhood/LeftSide/Skyscraper18" unique_id=117708872]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/Neighborhood/LeftSide/Skyscraper18/StaticBody3D" unique_id=1532499341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
+shape = SubResource("BoxShape3D_x6ack")
+
+[node name="House" parent="Environment/Skyscrapers/Neighborhood/LeftSide" unique_id=1566869696 instance=ExtResource("5_iacmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -0.5, -55)
+
+[node name="House2" parent="Environment/Skyscrapers/Neighborhood/LeftSide" unique_id=1127937303 instance=ExtResource("5_iacmt")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 60, -0.5, -55)
+
+[node name="House3" parent="Environment/Skyscrapers/Neighborhood/LeftSide" unique_id=1303370754 instance=ExtResource("5_iacmt")]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 65, -0.5, -48)
+
+[node name="RightSide" type="Node3D" parent="Environment/Skyscrapers/Neighborhood" unique_id=2074833153]
+
+[node name="Skyscraper17" parent="Environment/Skyscrapers/Neighborhood/RightSide" unique_id=1325388355 instance=ExtResource("4_x6ack")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 0.7, 0, -1, 0, -4.371139e-08, 14, -0.5, -41)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/Neighborhood/RightSide/Skyscraper17" unique_id=301101514]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/Neighborhood/RightSide/Skyscraper17/StaticBody3D" unique_id=1424815248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
+shape = SubResource("BoxShape3D_x6ack")
+
+[node name="Skyscraper19" parent="Environment/Skyscrapers/Neighborhood/RightSide" unique_id=1228070865 instance=ExtResource("4_x6ack")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 0.6, 0, -1, 0, -4.371139e-08, 21, -0.5, -41)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/Neighborhood/RightSide/Skyscraper19" unique_id=221813957]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/Neighborhood/RightSide/Skyscraper19/StaticBody3D" unique_id=1485999185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
+shape = SubResource("BoxShape3D_x6ack")
+
+[node name="Skyscraper20" parent="Environment/Skyscrapers/Neighborhood/RightSide" unique_id=178689951 instance=ExtResource("4_x6ack")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 0.4, 0, -1, 0, -4.371139e-08, 30, -0.5, -41)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment/Skyscrapers/Neighborhood/RightSide/Skyscraper20" unique_id=907571279]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Skyscrapers/Neighborhood/RightSide/Skyscraper20/StaticBody3D" unique_id=2146903337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3284683, 0)
+shape = SubResource("BoxShape3D_x6ack")
+
+[node name="House2" parent="Environment/Skyscrapers/Neighborhood/RightSide" unique_id=1877481027 instance=ExtResource("5_iacmt")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 40, -0.5, -41)
+
+[node name="House3" parent="Environment/Skyscrapers/Neighborhood/RightSide" unique_id=1278897618 instance=ExtResource("5_iacmt")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 50, -0.5, -41)
+
+[node name="House4" parent="Environment/Skyscrapers/Neighborhood/RightSide" unique_id=87977204 instance=ExtResource("5_iacmt")]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 60, -0.5, -41)
+
+[node name="Street" type="Node3D" parent="Environment" unique_id=1110242463]
+
+[node name="Street" type="MeshInstance3D" parent="Environment/Street" unique_id=733458804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.495, -24.0822)
+mesh = SubResource("BoxMesh_jv6wh")
+
+[node name="Street2" type="Node3D" parent="Environment" unique_id=1172167624]
+transform = Transform3D(-1.7484556e-08, 0, -1, 0, 1, 0, 0.4, 0, -4.371139e-08, 6.4, 0, -48)
+
+[node name="Street" type="MeshInstance3D" parent="Environment/Street2" unique_id=233172410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.495, -24.0822)
+mesh = SubResource("BoxMesh_jv6wh")
+
+[node name="PlayerHouse" parent="." unique_id=909247185 instance=ExtResource("6_6ev3c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, -0.5, -55)

@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bhi5amqcnoiqd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iacmt"]
+albedo_color = Color(0.7380892, 0.47962457, 0.92519593, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3repu"]
+material = SubResource("StandardMaterial3D_iacmt")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wi470"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t7fwh"]
+albedo_color = Color(0.54165816, 0.22249556, 0.73976713, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t7fwh"]
+material = SubResource("StandardMaterial3D_t7fwh")
+size = Vector3(4, 0.2, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftrsn"]
+albedo_color = Color(0.7372549, 0.47843137, 0.9254902, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_t7fwh"]
+material = SubResource("StandardMaterial3D_ftrsn")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xvb4y"]
+albedo_color = Color(0.68296945, 0.2561841, 0.87408996, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ftrsn"]
+material = SubResource("StandardMaterial3D_xvb4y")
+size = Vector3(2, 3, 0.2)
+
+[node name="House" type="Node3D" unique_id=2057750390]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1258553098]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 2.5, 0)
+mesh = SubResource("BoxMesh_3repu")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=757343320]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=635125221]
+shape = SubResource("BoxShape3D_wi470")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1599393805]
+transform = Transform3D(0.9271838, 0.37460655, 0, -0.37460655, 0.9271838, 0, 0, 0, 1, 1.8883867, 5.338445, 0)
+mesh = SubResource("BoxMesh_t7fwh")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1150999005]
+transform = Transform3D(0.9271838, -0.37460655, 0, 0.37460655, 0.9271838, 0, 0, 0, 1, -1.888, 5.338, 0)
+mesh = SubResource("BoxMesh_t7fwh")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1037546915]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 0, 5.5, 0)
+mesh = SubResource("PrismMesh_t7fwh")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1711485147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 2.5)
+mesh = SubResource("BoxMesh_ftrsn")

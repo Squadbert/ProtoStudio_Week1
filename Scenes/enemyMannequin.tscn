@@ -226,7 +226,7 @@ _data = {
 size = Vector3(0.5, 0.5, 14)
 
 [node name="EnemyMannequin" type="CharacterBody3D" unique_id=258694381]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 0, -0.05, -2.1855695e-09, 0, 0, 0)
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 0, 0, 0)
 script = ExtResource("1_vqcqd")
 
 [node name="Mannequin_Animation_FBX" type="Node3D" parent="." unique_id=346129897]
@@ -388,7 +388,7 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 16.803873, 0.17271304)
 libraries/ = SubResource("AnimationLibrary_bbnhf")
 
 [node name="EmoteEvent" parent="." unique_id=311800122 instance=ExtResource("2_l1ayt")]
-transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, -9.705898e-08, 2.2204506)
+transform = Transform3D(25, 0, 0, 0, 25, 0, 0, 0, 25, 0, -9.705898e-08, 2.2204506)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2075391157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.8377355e-07, 6.9919834)

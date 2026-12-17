@@ -18,7 +18,7 @@ signal emoted_incorrectly()
 
 func _ready() -> void:
 	var rng = RandomNumberGenerator.new()
-	var randomEntry = rng.randi_range(1, 5)
+	var randomEntry = rng.randi_range(0, 4)
 	var badTextArray:Array[String] = ["BAD", 
 		"THEY DON'T\nLIKE YOU", 
 		"YOU FAILED\nTO APPEASE",

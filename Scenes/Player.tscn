@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bg78vfavq2rok" path="res://Scenes/ActionButton.tscn" id="2_kyqiw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rpqav"]
+size = Vector3(0.8, 1, 0.8)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dewec"]
 transparency = 1
@@ -147,12 +148,12 @@ cooldown = true
 cooldownTime = 10.0
 metadata/_edit_use_anchors_ = true
 
-[node name="ExtendOut" parent="UI/Arms" unique_id=1330958324 groups=["armbuttons"] instance=ExtResource("2_kyqiw")]
+[node name="Extend" parent="UI/Arms" unique_id=1330958324 groups=["armbuttons"] instance=ExtResource("2_kyqiw")]
 offset_left = 910.88
 offset_top = 269.848
 offset_right = 911.12
 offset_bottom = 270.152
-text = "EXTEND OUT"
+text = "EXTEND"
 cooldown = true
 cooldownTime = 10.0
 metadata/_edit_use_anchors_ = true
@@ -302,7 +303,7 @@ metadata/_edit_use_anchors_ = true
 [connection signal="gui_input" from="UI/Head/Cry" to="." method="_on_cry_gui_input"]
 [connection signal="gui_input" from="UI/Arms/Wave" to="." method="_on_wave_gui_input"]
 [connection signal="gui_input" from="UI/Arms/Raise" to="." method="_on_raise_gui_input"]
-[connection signal="gui_input" from="UI/Arms/ExtendOut" to="." method="_on_extend_out_gui_input"]
+[connection signal="gui_input" from="UI/Arms/Extend" to="." method="_on_extend_out_gui_input"]
 [connection signal="gui_input" from="UI/Arms/Shrug" to="." method="_on_shrug_gui_input"]
 [connection signal="gui_input" from="UI/Body/LookLeft" to="." method="_on_look_left_gui_input"]
 [connection signal="gui_input" from="UI/Body/LookRight" to="." method="_on_look_right_gui_input"]

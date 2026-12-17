@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://vtujx1crf5eg"]
+
+[ext_resource type="PackedScene" uid="uid://bueir5kjfjyd2" path="res://Assets/old_bed/scene.gltf" id="1_plytk"]
+[ext_resource type="Script" uid="uid://76ymxy5c0dfy" path="res://Scripts/bed.gd" id="2_8pjge"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plytk"]
+size = Vector3(2.5, 2, 4)
+
+[node name="Sketchfab_Scene" unique_id=247444906 instance=ExtResource("1_plytk")]
+script = ExtResource("2_8pjge")
+
+[node name="StaticBody3D" type="Area3D" parent="." index="1" unique_id=1011221294]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1355853197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67643046, 0.52521586, 1.0363047)
+shape = SubResource("BoxShape3D_plytk")
+
+[connection signal="body_entered" from="StaticBody3D" to="." method="_on_static_body_3d_body_entered"]
+[connection signal="body_exited" from="StaticBody3D" to="." method="_on_static_body_3d_body_exited"]

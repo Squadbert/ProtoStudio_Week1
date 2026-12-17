@@ -6,7 +6,7 @@ var hasWokenUpOnce: bool = false
 var ready_to_fade_out: bool = false
 var fade_duration: float = 0.5
 
-func _ready() -> void:
+func _ready() -> void:	
 	for node in $UI/Background.get_children():
 		node.visible = false
 	for node in $UI/Head.get_children():
@@ -36,16 +36,16 @@ func cancelAction(action):
 	var nodeName = action.name
 	match nodeName:
 		"StepAhead":
-			if velocity.normalized().dot(-global_transform.basis.z.normalized()) > 0.0:
+			if velocity.normalized().dot(-global_transform.basis.z.normalized()) > 0.0 || velocity.normalized().dot(-global_transform.basis.x.normalized()) > 0.0:
 				velocity = Vector3.ZERO
 		"StepBack":
-			if velocity.normalized().dot(-global_transform.basis.z.normalized()) < 0.0:
+			if velocity.normalized().dot(-global_transform.basis.z.normalized()) < 0.0 || velocity.normalized().dot(-global_transform.basis.x.normalized()) < 0.0:
 				velocity = Vector3.ZERO
 		"WalkAhead":
-			if velocity.normalized().dot(-global_transform.basis.z.normalized()) > 0.0:
+			if velocity.normalized().dot(-global_transform.basis.z.normalized()) > 0.0 || velocity.normalized().dot(-global_transform.basis.x.normalized()) > 0.0:
 				velocity = Vector3.ZERO
 		"WalkBack":
-			if velocity.normalized().dot(-global_transform.basis.z.normalized()) < 0.0:
+			if velocity.normalized().dot(-global_transform.basis.z.normalized()) < 0.0 || velocity.normalized().dot(-global_transform.basis.x.normalized()) < 0.0:
 				velocity = Vector3.ZERO
 
 func isLeftClick(event: InputEvent) -> bool:
@@ -75,36 +75,34 @@ func wakeUpSequence():
 		nodeFadeIn(node)
 
 func nodeFadeIn(node:Node):
+	node.visible = true
+	var tween: Tween
 	if node is MeshInstance3D:
-		node.visible = true
 		node.get_active_material(0).albedo_color = Color(0,0,0,0)
-		var tween: Tween
 		tween = get_tree().create_tween()
 		tween.tween_property(node.get_active_material(0), "albedo_color", Color.BLACK, fade_duration)
 		tween.finished.connect(func(): ready_to_fade_out = true)
 	else:
-		node.visible = true
 		node.modulate = Color.TRANSPARENT
-		var tween: Tween
 		tween = get_tree().create_tween()
 		tween.tween_property(node, "modulate", Color.WHITE, fade_duration)
 		tween.finished.connect(func(): ready_to_fade_out = true)
+	return tween
 
 func nodeFadeOut(node:Node):
+	node.visible = true
+	var tween: Tween
 	if node is MeshInstance3D:
-		node.visible = true
 		node.get_active_material(0).albedo_color = Color.BLACK
-		var tween: Tween
 		tween = get_tree().create_tween()
 		tween.tween_property(node.get_active_material(0), "albedo_color", Color(0,0,0,0), fade_duration)
-		tween.finished.connect(func(): ready_to_fade_out = true)
+		tween.finished.connect(func(): ready_to_fade_out = false)
 	else:
-		node.visible = true
 		node.modulate = Color.WHITE
-		var tween: Tween
 		tween = get_tree().create_tween()
 		tween.tween_property(node, "modulate", Color.TRANSPARENT, fade_duration)
 		tween.finished.connect(func(): ready_to_fade_out = false)
+	return tween
 #--------------------------------------------------
 #--------------------------------------------------
 #--------------------------------------------------
@@ -134,7 +132,7 @@ func _on_raise_gui_input(event: InputEvent) -> void:
 
 func _on_extend_out_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
-		ongoingActions.append($UI/Arms/ExtendOut)
+		ongoingActions.append($UI/Arms/Extend)
 
 func _on_shrug_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
@@ -157,7 +155,11 @@ func _on_wake_gui_input(event: InputEvent) -> void:
 
 func _on_sleep_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
-		nodeFadeIn($CameraBlocker)
+		var tween = nodeFadeIn($CameraBlocker)
+		if GameManager.getGameCanEnd():
+			await tween.finished
+			await get_tree().create_timer(0.5).timeout
+			get_tree().change_scene_to_file("res://Scenes/End.tscn")
 #--------------------------------------------------
 func _on_step_ahead_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):

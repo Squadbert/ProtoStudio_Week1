@@ -1,14 +1,21 @@
 extends CharacterBody3D
 
-@export var headEmote: String
-@export var armsEmote: String
+@export_enum("Smile", "Frown", "Scowl", "Cry") var headEmote:String = "Smile"
+@export_enum("Wave", "Raise", "Extend", "Shrug") var armsEmote:String = "Wave"
+@export var overrideCollisionScale: float = -1.0
+@export var wander: bool = false
 @onready var animationPlayer = $AnimationPlayer
 var armIsUp: bool = false
 var numberOfAnimationSequencesPlayed: int = 0
 var isPlayerNearby: bool = false
 var playerChar:Player
+var wanderTime:float = 2.5
+var wanderDirection:Vector3
+var rng = RandomNumberGenerator.new()
 
 func _ready() -> void:
+	if overrideCollisionScale > 0.0:
+		$EmoteEvent.scale = Vector3(overrideCollisionScale,overrideCollisionScale,overrideCollisionScale)
 	$EmoteEvent.setHeadEmote(headEmote)
 	$EmoteEvent.setArmsEmote(armsEmote)
 
@@ -17,6 +24,17 @@ func _process(_delta: float) -> void:
 		velocity = Vector3.ZERO
 		rotation.y = atan2((playerChar.global_position.x - global_position.x), 
 			(playerChar.global_position.z - global_position.z))
+
+func _physics_process(delta: float) -> void:
+	if wander:
+		if wanderTime <= 0.0:
+			wanderDirection = Vector3((rng.randf_range(-1, 1)), 0, (rng.randf_range(-1, 1)))
+			velocity = wanderDirection.normalized() * 1.5
+			wanderTime = 2.5
+		else:
+			wanderTime -= delta
+	
+	move_and_slide()
 
 func waveSequence():
 	numberOfAnimationSequencesPlayed += 1
@@ -28,7 +46,7 @@ func waveSequence():
 	if sequenceNum != numberOfAnimationSequencesPlayed:
 		return
 	
-	for i in range(5):
+	for i in range(3):
 		animationPlayer.play("wave_wave")
 		await animationPlayer.animation_finished
 		if sequenceNum != numberOfAnimationSequencesPlayed:
@@ -56,6 +74,7 @@ func _on_emote_event_player_left(_player: Player) -> void:
 
 func _on_emote_event_emoted_incorrectly() -> void:
 	numberOfAnimationSequencesPlayed += 1
+	GameManager.upsetSomeone()
 	animationPlayer.play("RESET")
 	print("Emoted incorrectly :(")
 	#$EmoteEvent.writtenToLabel = TextManager.removeText($EmoteEvent.writtenToLabel)
