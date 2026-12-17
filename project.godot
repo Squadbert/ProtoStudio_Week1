@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="ProtoStudio_Week1"
-run/main_scene="uid://d4l68r4ot56j7"
+run/main_scene="uid://cgly11i4t5kns"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 

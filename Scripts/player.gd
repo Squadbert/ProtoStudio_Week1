@@ -2,6 +2,22 @@ extends CharacterBody3D
 class_name Player
 const SPEED = 2.0
 var ongoingActions: Array[Node] = []
+var hasWokenUpOnce: bool = false
+var ready_to_fade_out: bool = false
+var fade_duration: float = 1.0
+
+func _ready() -> void:
+	for node in $UI/Background.get_children():
+		node.visible = false
+	for node in $UI/Head.get_children():
+		node.visible = false
+	for node in $UI/Arms.get_children():
+		node.visible = false
+	$UI/Body/LookLeft.visible = false
+	$UI/Body/LookRight.visible = false
+	$UI/Body/Sleep.visible = false
+	for node in $UI/Legs.get_children():
+		node.visible = false
 
 func _process(_delta: float) -> void:
 	for action in ongoingActions:
@@ -39,6 +55,28 @@ func convertActionsToString():
 	for action in ongoingActions:
 		actionsString.append(action.name)
 	return actionsString
+	
+func wakeUpSequence():
+	await get_tree().create_timer(1.0).timeout
+	for node in $UI/Background.get_children():
+		nodeFadeIn(node)
+	for node in $UI/Head.get_children():
+		nodeFadeIn(node)
+	for node in $UI/Arms.get_children():
+		nodeFadeIn(node)
+	nodeFadeIn($UI/Body/LookLeft)
+	nodeFadeIn($UI/Body/LookRight)
+	nodeFadeIn($UI/Body/Sleep)
+	for node in $UI/Legs.get_children():
+		nodeFadeIn(node)
+
+func nodeFadeIn(node:Node):
+	node.visible = true
+	node.modulate = Color.TRANSPARENT
+	var tween: Tween
+	tween = get_tree().create_tween()
+	tween.tween_property(node, "modulate", Color.WHITE, fade_duration)
+	tween.finished.connect(func(): ready_to_fade_out = true)
 #--------------------------------------------------
 #--------------------------------------------------
 #--------------------------------------------------
@@ -53,6 +91,10 @@ func _on_frown_gui_input(event: InputEvent) -> void:
 func _on_scowl_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
 		ongoingActions.append($UI/Head/Scowl)
+
+func _on_cry_gui_input(event: InputEvent) -> void:
+	if isLeftClick(event):
+		ongoingActions.append($UI/Head/Cry)
 #--------------------------------------------------
 func _on_wave_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
@@ -61,6 +103,14 @@ func _on_wave_gui_input(event: InputEvent) -> void:
 func _on_raise_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
 		ongoingActions.append($UI/Arms/Raise)
+
+func _on_extend_out_gui_input(event: InputEvent) -> void:
+	if isLeftClick(event):
+		ongoingActions.append($UI/Arms/ExtendOut)
+
+func _on_shrug_gui_input(event: InputEvent) -> void:
+	if isLeftClick(event):
+		ongoingActions.append($UI/Arms/Shrug)
 #--------------------------------------------------
 func _on_look_left_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
@@ -69,6 +119,17 @@ func _on_look_left_gui_input(event: InputEvent) -> void:
 func _on_look_right_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
 		rotation.y -= deg_to_rad(30)
+
+func _on_wake_gui_input(event: InputEvent) -> void:
+	if isLeftClick(event):
+		$CameraBlocker.visible = false
+		if !hasWokenUpOnce:
+			wakeUpSequence()
+			hasWokenUpOnce = true
+
+func _on_sleep_gui_input(event: InputEvent) -> void:
+	if isLeftClick(event):
+		$CameraBlocker.visible = true
 #--------------------------------------------------
 func _on_step_ahead_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cgly11i4t5kns"]
+
+[ext_resource type="Script" uid="uid://brixst36we6df" path="res://Scripts/title.gd" id="1_phf2g"]
+[ext_resource type="PackedScene" uid="uid://bg78vfavq2rok" path="res://Scenes/ActionButton.tscn" id="1_tochr"]
+
+[node name="Title" type="Node" unique_id=586795495]
+script = ExtResource("1_phf2g")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=636917497]
+color = Color(1.6845763e-07, 0.27768454, 1.4439226e-07, 1)
+polygon = PackedVector2Array(0, 0, 1200, 0, 1200, 700, 0, 700)
+
+[node name="Start" parent="." unique_id=303927249 instance=ExtResource("1_tochr")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -94.0
+offset_top = 2.0
+offset_right = 94.0
+offset_bottom = 66.0
+text = "Start"
+script = null
+
+[node name="Quit" parent="." unique_id=1392590782 instance=ExtResource("1_tochr")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -94.0
+offset_top = 151.0
+offset_right = 94.0
+offset_bottom = 215.0
+text = "Quit"
+script = null
+
+[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]

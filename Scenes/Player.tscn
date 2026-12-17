@@ -5,8 +5,15 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rpqav"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dewec"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kyqiw"]
+material = SubResource("StandardMaterial3D_dewec")
+size = Vector3(6, 4, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kyqiw"]
-bg_color = Color(0.8560673, 0.8560673, 0.856067, 1)
+bg_color = Color(0.7497805, 0.7497799, 0.74977994, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gntrk"]
 bg_color = Color(0.34117648, 0.43137255, 0.3647059, 1)
@@ -28,6 +35,11 @@ shape = SubResource("BoxShape3D_rpqav")
 
 [node name="PlayerCamera" type="Camera3D" parent="." unique_id=337888405]
 current = true
+fov = 90.0
+
+[node name="CameraBlocker" type="MeshInstance3D" parent="." unique_id=1489825200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.59044)
+mesh = SubResource("BoxMesh_kyqiw")
 
 [node name="UI" type="Node" parent="." unique_id=1270121437]
 
@@ -81,12 +93,12 @@ cooldown = true
 cooldownTime = 10.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Temp" parent="UI/Head" unique_id=556919786 groups=["headbuttons"] instance=ExtResource("2_kyqiw")]
+[node name="Cry" parent="UI/Head" unique_id=556919786 groups=["headbuttons"] instance=ExtResource("2_kyqiw")]
 offset_left = 1064.88
 offset_top = 115.848
 offset_right = 1065.12
 offset_bottom = 116.152
-text = "temp
+text = "CRY
 "
 cooldown = true
 cooldownTime = 10.0
@@ -134,22 +146,22 @@ cooldown = true
 cooldownTime = 10.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Temp2" parent="UI/Arms" unique_id=1330958324 groups=["armbuttons"] instance=ExtResource("2_kyqiw")]
+[node name="ExtendOut" parent="UI/Arms" unique_id=1330958324 groups=["armbuttons"] instance=ExtResource("2_kyqiw")]
 offset_left = 910.88
 offset_top = 269.848
 offset_right = 911.12
 offset_bottom = 270.152
-text = "temp"
+text = "EXTEND OUT"
 cooldown = true
 cooldownTime = 10.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Temp" parent="UI/Arms" unique_id=1795783451 groups=["armbuttons"] instance=ExtResource("2_kyqiw")]
+[node name="Shrug" parent="UI/Arms" unique_id=1795783451 groups=["armbuttons"] instance=ExtResource("2_kyqiw")]
 offset_left = 1065.88
 offset_top = 269.848
 offset_right = 1066.12
 offset_bottom = 270.152
-text = "temp
+text = "SHRUG
 "
 cooldown = true
 cooldownTime = 10.0
@@ -192,20 +204,20 @@ offset_bottom = 379.152
 text = "LOOK RIGHT"
 metadata/_edit_use_anchors_ = true
 
-[node name="Temp2" parent="UI/Body" unique_id=2003715975 groups=["bodybuttons"] instance=ExtResource("2_kyqiw")]
+[node name="Wake" parent="UI/Body" unique_id=2003715975 groups=["bodybuttons"] instance=ExtResource("2_kyqiw")]
 offset_left = 909.88
 offset_top = 423.848
 offset_right = 910.12
 offset_bottom = 424.152
-text = "temp"
+text = "WAKE"
 metadata/_edit_use_anchors_ = true
 
-[node name="Temp" parent="UI/Body" unique_id=641508953 groups=["bodybuttons"] instance=ExtResource("2_kyqiw")]
+[node name="Sleep" parent="UI/Body" unique_id=641508953 groups=["bodybuttons"] instance=ExtResource("2_kyqiw")]
 offset_left = 1064.88
 offset_top = 423.848
 offset_right = 1065.12
 offset_bottom = 424.152
-text = "temp
+text = "SLEEP
 "
 metadata/_edit_use_anchors_ = true
 
@@ -286,10 +298,15 @@ metadata/_edit_use_anchors_ = true
 [connection signal="gui_input" from="UI/Head/Smile" to="." method="_on_smile_gui_input"]
 [connection signal="gui_input" from="UI/Head/Frown" to="." method="_on_frown_gui_input"]
 [connection signal="gui_input" from="UI/Head/Scowl" to="." method="_on_scowl_gui_input"]
+[connection signal="gui_input" from="UI/Head/Cry" to="." method="_on_cry_gui_input"]
 [connection signal="gui_input" from="UI/Arms/Wave" to="." method="_on_wave_gui_input"]
 [connection signal="gui_input" from="UI/Arms/Raise" to="." method="_on_raise_gui_input"]
+[connection signal="gui_input" from="UI/Arms/ExtendOut" to="." method="_on_extend_out_gui_input"]
+[connection signal="gui_input" from="UI/Arms/Shrug" to="." method="_on_shrug_gui_input"]
 [connection signal="gui_input" from="UI/Body/LookLeft" to="." method="_on_look_left_gui_input"]
 [connection signal="gui_input" from="UI/Body/LookRight" to="." method="_on_look_right_gui_input"]
+[connection signal="gui_input" from="UI/Body/Wake" to="." method="_on_wake_gui_input"]
+[connection signal="gui_input" from="UI/Body/Sleep" to="." method="_on_sleep_gui_input"]
 [connection signal="gui_input" from="UI/Legs/StepAhead" to="." method="_on_step_ahead_gui_input"]
 [connection signal="gui_input" from="UI/Legs/StepBack" to="." method="_on_step_back_gui_input"]
 [connection signal="gui_input" from="UI/Legs/WalkAhead" to="." method="_on_walk_ahead_gui_input"]
