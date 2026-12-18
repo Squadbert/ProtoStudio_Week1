@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://b6gktxs41ajp6" path="res://Scripts/player.gd" id="1_rpqav"]
 [ext_resource type="PackedScene" uid="uid://bg78vfavq2rok" path="res://Scenes/ActionButton.tscn" id="2_kyqiw"]
+[ext_resource type="Texture2D" uid="uid://4av0kn2ekjqv" path="res://Assets/Player/mc_head.png" id="3_gntrk"]
+[ext_resource type="Texture2D" uid="uid://ccdiap6lg5tiw" path="res://Assets/Player/mc_face_neutral.png" id="4_5ixxa"]
+[ext_resource type="Texture2D" uid="uid://dqq72nplfeil6" path="res://Assets/Player/mc_arms_neutral.png" id="5_nn08x"]
+[ext_resource type="Texture2D" uid="uid://cy3hga7ybqs3d" path="res://Assets/Player/mc_body_sleep.png" id="6_nn08x"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rpqav"]
 size = Vector3(0.8, 1, 0.8)
@@ -28,8 +32,6 @@ bg_color = Color(0.50980395, 0.40392157, 0.5411765, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dewec"]
 bg_color = Color(0.5411765, 0.40392157, 0.40392157, 1)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_kyqiw"]
 
 [node name="Player" type="CharacterBody3D" unique_id=132857172]
 script = ExtResource("1_rpqav")
@@ -246,11 +248,31 @@ offset_bottom = 616.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_dewec")
 metadata/_edit_use_anchors_ = true
 
-[node name="StepAhead" parent="UI/Legs" unique_id=1027234193 groups=["legbuttons"] instance=ExtResource("2_kyqiw")]
+[node name="WalkAhead" parent="UI/Legs" unique_id=2082863053 groups=["legbuttons"] instance=ExtResource("2_kyqiw")]
 offset_left = 909.88
 offset_top = 532.848
-offset_right = 910.12
+offset_right = 910.1201
 offset_bottom = 533.152
+text = "WALK AHEAD"
+cooldown = true
+cooldownTime = 6.0
+metadata/_edit_use_anchors_ = true
+
+[node name="WalkBack" parent="UI/Legs" unique_id=151463539 groups=["legbuttons"] instance=ExtResource("2_kyqiw")]
+offset_left = 1064.88
+offset_top = 532.848
+offset_right = 1065.12
+offset_bottom = 533.152
+text = "WALK BACK"
+cooldown = true
+cooldownTime = 6.0
+metadata/_edit_use_anchors_ = true
+
+[node name="StepAhead" parent="UI/Legs" unique_id=1027234193 groups=["legbuttons"] instance=ExtResource("2_kyqiw")]
+offset_left = 909.88
+offset_top = 577.848
+offset_right = 910.12
+offset_bottom = 578.152
 text = "STEP AHEAD"
 cooldown = true
 cooldownTime = 0.1
@@ -259,33 +281,13 @@ metadata/_edit_use_anchors_ = true
 
 [node name="StepBack" parent="UI/Legs" unique_id=933660152 groups=["legbuttons"] instance=ExtResource("2_kyqiw")]
 offset_left = 1064.88
-offset_top = 532.848
+offset_top = 577.848
 offset_right = 1065.12
-offset_bottom = 533.152
+offset_bottom = 578.152
 text = "STEP BACK"
 cooldown = true
 cooldownTime = 0.1
 makeBarVisible = false
-metadata/_edit_use_anchors_ = true
-
-[node name="WalkAhead" parent="UI/Legs" unique_id=2082863053 groups=["legbuttons"] instance=ExtResource("2_kyqiw")]
-offset_left = 909.88
-offset_top = 577.848
-offset_right = 910.1201
-offset_bottom = 578.152
-text = "WALK AHEAD"
-cooldown = true
-cooldownTime = 6.0
-metadata/_edit_use_anchors_ = true
-
-[node name="WalkBack" parent="UI/Legs" unique_id=151463539 groups=["legbuttons"] instance=ExtResource("2_kyqiw")]
-offset_left = 1064.88
-offset_top = 577.848
-offset_right = 1065.12
-offset_bottom = 578.152
-text = "WALK BACK"
-cooldown = true
-cooldownTime = 6.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="UI/Legs" unique_id=461094721]
@@ -299,8 +301,27 @@ theme_override_font_sizes/font_size = 24
 text = "LEGS"
 metadata/_edit_use_anchors_ = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=394644654]
-sprite_frames = SubResource("SpriteFrames_kyqiw")
+[node name="PlayerVisual" type="Node" parent="." unique_id=842492995]
+
+[node name="Player" type="Sprite2D" parent="PlayerVisual" unique_id=1490152037]
+position = Vector2(100, 600)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_gntrk")
+
+[node name="Head" type="Sprite2D" parent="PlayerVisual" unique_id=1691385190]
+position = Vector2(100, 600)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_5ixxa")
+
+[node name="Arms" type="Sprite2D" parent="PlayerVisual" unique_id=160721439]
+position = Vector2(100, 595)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("5_nn08x")
+
+[node name="Body" type="Sprite2D" parent="PlayerVisual" unique_id=505496813]
+position = Vector2(100, 600)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("6_nn08x")
 
 [connection signal="gui_input" from="UI/Head/Smile" to="." method="_on_smile_gui_input"]
 [connection signal="gui_input" from="UI/Head/Frown" to="." method="_on_frown_gui_input"]
@@ -314,7 +335,7 @@ sprite_frames = SubResource("SpriteFrames_kyqiw")
 [connection signal="gui_input" from="UI/Body/LookRight" to="." method="_on_look_right_gui_input"]
 [connection signal="gui_input" from="UI/Body/Wake" to="." method="_on_wake_gui_input"]
 [connection signal="gui_input" from="UI/Body/Sleep" to="." method="_on_sleep_gui_input"]
-[connection signal="gui_input" from="UI/Legs/StepAhead" to="." method="_on_step_ahead_gui_input"]
-[connection signal="gui_input" from="UI/Legs/StepBack" to="." method="_on_step_back_gui_input"]
 [connection signal="gui_input" from="UI/Legs/WalkAhead" to="." method="_on_walk_ahead_gui_input"]
 [connection signal="gui_input" from="UI/Legs/WalkBack" to="." method="_on_walk_back_gui_input"]
+[connection signal="gui_input" from="UI/Legs/StepAhead" to="." method="_on_step_ahead_gui_input"]
+[connection signal="gui_input" from="UI/Legs/StepBack" to="." method="_on_step_back_gui_input"]

@@ -5,6 +5,20 @@ var ongoingActions: Array[Node] = []
 var hasWokenUpOnce: bool = false
 var ready_to_fade_out: bool = false
 var fade_duration: float = 0.5
+const HEAD = {
+	"NEUTRAL": preload("res://Assets/Player/mc_face_neutral.png"),
+	"SMILE": preload("res://Assets/Player/mc_face_smile.png"),
+	"FROWN": preload("res://Assets/Player/mc_face_frown.png"),
+	"SCOWL": preload("res://Assets/Player/mc_face_scowl.png"),
+	"CRY": preload("res://Assets/Player/mc_face_cry.png")
+}
+const ARMS = {
+	"NEUTRAL": preload("res://Assets/Player/mc_arms_neutral.png"),
+	"WAVE": preload("res://Assets/Player/mc_arms_wave.png"),
+	"RAISE": preload("res://Assets/Player/mc_arms_raise.png"),
+	"EXTEND": preload("res://Assets/Player/mc_arms_extend.png"),
+	"SHRUG": preload("res://Assets/Player/mc_arms_shrug.png")
+}
 
 func _ready() -> void:	
 	for node in $UI/Background.get_children():
@@ -22,8 +36,9 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	for i in range(ongoingActions.size()-1, -1, -1):
 		if ongoingActions[i].ongoing == false:
-			cancelAction(ongoingActions[i])
+			var finishedAction = ongoingActions[i]
 			ongoingActions.remove_at(i)
+			cancelAction(finishedAction)
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -47,6 +62,24 @@ func cancelAction(action):
 		"WalkBack":
 			if velocity.normalized().dot(-global_transform.basis.z.normalized()) < 0.0 || velocity.normalized().dot(-global_transform.basis.x.normalized()) < 0.0:
 				velocity = Vector3.ZERO
+		"Smile", "Frown", "Scowl", "Cry":
+			if !hasOngoingHeadAction():
+				setHead(HEAD.NEUTRAL)
+		"Wave", "Raise", "Extend", "Shrug":
+			if !hasOngoingArmAction():
+				setArms(ARMS.NEUTRAL)
+
+func hasOngoingHeadAction() -> bool:
+	for action in ongoingActions:
+		if action.get_parent() == $UI/Head:
+			return true
+	return false
+
+func hasOngoingArmAction() -> bool:
+	for action in ongoingActions:
+		if action.get_parent() == $UI/Arms:
+			return true
+	return false
 
 func isLeftClick(event: InputEvent) -> bool:
 	if event is InputEventMouseButton and event.pressed:
@@ -103,40 +136,54 @@ func nodeFadeOut(node:Node):
 		tween.tween_property(node, "modulate", Color.TRANSPARENT, fade_duration)
 		tween.finished.connect(func(): ready_to_fade_out = false)
 	return tween
+
+func setHead(texture:Texture2D):
+	$PlayerVisual/Head.texture = texture
+
+func setArms(texture:Texture2D):
+	$PlayerVisual/Arms.texture = texture
 #--------------------------------------------------
 #--------------------------------------------------
 #--------------------------------------------------
 func _on_smile_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
 		ongoingActions.append($UI/Head/Smile)
+		setHead(HEAD.SMILE)
 
 func _on_frown_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
 		ongoingActions.append($UI/Head/Frown)
+		setHead(HEAD.FROWN)
 
 func _on_scowl_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
 		ongoingActions.append($UI/Head/Scowl)
+		setHead(HEAD.SCOWL)
 
 func _on_cry_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
 		ongoingActions.append($UI/Head/Cry)
+		setHead(HEAD.CRY)
 #--------------------------------------------------
 func _on_wave_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
 		ongoingActions.append($UI/Arms/Wave)
+		setArms(ARMS.WAVE)
 
 func _on_raise_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
 		ongoingActions.append($UI/Arms/Raise)
+		setArms(ARMS.RAISE)
 
 func _on_extend_out_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
 		ongoingActions.append($UI/Arms/Extend)
+		setArms(ARMS.EXTEND)
 
 func _on_shrug_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
 		ongoingActions.append($UI/Arms/Shrug)
+		setArms(ARMS.SHRUG)
 #--------------------------------------------------
 func _on_look_left_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
@@ -149,6 +196,7 @@ func _on_look_right_gui_input(event: InputEvent) -> void:
 func _on_wake_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
 		nodeFadeOut($CameraBlocker)
+		$PlayerVisual/Body.visible = false
 		if !hasWokenUpOnce:
 			wakeUpSequence()
 			hasWokenUpOnce = true
@@ -156,6 +204,7 @@ func _on_wake_gui_input(event: InputEvent) -> void:
 func _on_sleep_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
 		var tween = nodeFadeIn($CameraBlocker)
+		$PlayerVisual/Body.visible = true
 		if GameManager.getGameCanEnd():
 			await tween.finished
 			await get_tree().create_timer(0.5).timeout
