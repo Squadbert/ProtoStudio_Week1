@@ -8,7 +8,7 @@ script = ExtResource("1_phf2g")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=636917497]
 color = Color(0.021551976, 0.26714522, 0.19241855, 1)
-polygon = PackedVector2Array(0, 0, 1200, 0, 1200, 700, 0, 700)
+polygon = PackedVector2Array(0, 0, 1500, 0, 1500, 1000, 0, 1000)
 
 [node name="Start" parent="." unique_id=303927249 instance=ExtResource("1_tochr")]
 anchor_left = 0.5
