@@ -29,6 +29,8 @@ bg_color = Color(0.50980395, 0.40392157, 0.5411765, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dewec"]
 bg_color = Color(0.5411765, 0.40392157, 0.40392157, 1)
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_kyqiw"]
+
 [node name="Player" type="CharacterBody3D" unique_id=132857172]
 script = ExtResource("1_rpqav")
 
@@ -296,6 +298,9 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "LEGS"
 metadata/_edit_use_anchors_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=394644654]
+sprite_frames = SubResource("SpriteFrames_kyqiw")
 
 [connection signal="gui_input" from="UI/Head/Smile" to="." method="_on_smile_gui_input"]
 [connection signal="gui_input" from="UI/Head/Frown" to="." method="_on_frown_gui_input"]
