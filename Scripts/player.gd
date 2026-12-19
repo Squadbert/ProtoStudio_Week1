@@ -19,6 +19,7 @@ const ARMS = {
 	"EXTEND": preload("res://Assets/Player/mc_arms_extend.png"),
 	"SHRUG": preload("res://Assets/Player/mc_arms_shrug.png")
 }
+var walkPauseTimer: float = 0.0
 
 func _ready() -> void:	
 	for node in $UI/Background.get_children():
@@ -33,12 +34,18 @@ func _ready() -> void:
 	for node in $UI/Legs.get_children():
 		node.visible = false
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	for i in range(ongoingActions.size()-1, -1, -1):
 		if ongoingActions[i].ongoing == false:
 			var finishedAction = ongoingActions[i]
 			ongoingActions.remove_at(i)
 			cancelAction(finishedAction)
+	if walking():
+		if !$AudioStreamPlayer.playing:
+			walkPauseTimer -= delta
+			if walkPauseTimer <= 0.0:
+				walkPauseTimer = 0.5
+				$AudioStreamPlayer.play()
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -78,6 +85,12 @@ func hasOngoingHeadAction() -> bool:
 func hasOngoingArmAction() -> bool:
 	for action in ongoingActions:
 		if action.get_parent() == $UI/Arms:
+			return true
+	return false
+
+func walking() -> bool:
+	for action in ongoingActions:
+		if action == $UI/Legs/WalkAhead || action == $UI/Legs/WalkBack:
 			return true
 	return false
 
@@ -214,11 +227,13 @@ func _on_step_ahead_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
 		velocity = -global_transform.basis.z * SPEED
 		ongoingActions.append($UI/Legs/StepAhead)
+		$AudioStreamPlayer.play()
 
 func _on_step_back_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
 		velocity = -global_transform.basis.z * -SPEED
 		ongoingActions.append($UI/Legs/StepBack)
+		$AudioStreamPlayer.play()
 
 func _on_walk_ahead_gui_input(event: InputEvent) -> void:
 	if isLeftClick(event):
